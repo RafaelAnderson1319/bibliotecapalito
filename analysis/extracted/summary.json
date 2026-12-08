@@ -1,0 +1,613 @@
+[
+  {
+    "id": "video1_target_fixation",
+    "originalName": "videoplayback_(3).mp4",
+    "title": "Target Fixation (The Lonely Tree)",
+    "duration_sec": 59.477,
+    "width": 360,
+    "height": 640,
+    "aspect_ratio": "360x640",
+    "fps_raw": "30/1",
+    "avg_fps_raw": "30/1",
+    "nb_frames": 1783,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "bitrate_kbps": 617,
+    "scene_cuts_count": 10,
+    "scene_cuts_sec": [
+      22.9,
+      24.4,
+      27.167,
+      31.267,
+      35.633,
+      37.4,
+      45.633,
+      49.1,
+      51.733,
+      58.467
+    ],
+    "avg_shot_duration_sec": 5.41,
+    "audio_stats": {
+      "mean_volume_db": -17,
+      "max_volume_db": -2,
+      "silences": []
+    },
+    "top_colors": [
+      {
+        "hex": "#202020",
+        "rgb": [
+          32,
+          32,
+          32
+        ],
+        "pct": 4.5
+      },
+      {
+        "hex": "#101010",
+        "rgb": [
+          16,
+          16,
+          16
+        ],
+        "pct": 2.65
+      },
+      {
+        "hex": "#303030",
+        "rgb": [
+          48,
+          48,
+          48
+        ],
+        "pct": 1.97
+      },
+      {
+        "hex": "#605050",
+        "rgb": [
+          96,
+          80,
+          80
+        ],
+        "pct": 1.79
+      },
+      {
+        "hex": "#404050",
+        "rgb": [
+          64,
+          64,
+          80
+        ],
+        "pct": 1.53
+      },
+      {
+        "hex": "#101020",
+        "rgb": [
+          16,
+          16,
+          32
+        ],
+        "pct": 1.21
+      },
+      {
+        "hex": "#706060",
+        "rgb": [
+          112,
+          96,
+          96
+        ],
+        "pct": 1.17
+      },
+      {
+        "hex": "#D0D0D0",
+        "rgb": [
+          208,
+          208,
+          208
+        ],
+        "pct": 1.11
+      },
+      {
+        "hex": "#303040",
+        "rgb": [
+          48,
+          48,
+          64
+        ],
+        "pct": 1.1
+      },
+      {
+        "hex": "#303020",
+        "rgb": [
+          48,
+          48,
+          32
+        ],
+        "pct": 1.06
+      },
+      {
+        "hex": "#203020",
+        "rgb": [
+          32,
+          48,
+          32
+        ],
+        "pct": 1.06
+      },
+      {
+        "hex": "#202030",
+        "rgb": [
+          32,
+          32,
+          48
+        ],
+        "pct": 1.04
+      },
+      {
+        "hex": "#404040",
+        "rgb": [
+          64,
+          64,
+          64
+        ],
+        "pct": 1
+      },
+      {
+        "hex": "#505060",
+        "rgb": [
+          80,
+          80,
+          96
+        ],
+        "pct": 0.99
+      },
+      {
+        "hex": "#505050",
+        "rgb": [
+          80,
+          80,
+          80
+        ],
+        "pct": 0.98
+      },
+      {
+        "hex": "#D0D0E0",
+        "rgb": [
+          208,
+          208,
+          224
+        ],
+        "pct": 0.96
+      },
+      {
+        "hex": "#E0E0E0",
+        "rgb": [
+          224,
+          224,
+          224
+        ],
+        "pct": 0.91
+      },
+      {
+        "hex": "#304050",
+        "rgb": [
+          48,
+          64,
+          80
+        ],
+        "pct": 0.89
+      }
+    ],
+    "extracted_frames_2fps": 119,
+    "contact_sheets": [
+      "sheet_01.jpg",
+      "sheet_02.jpg",
+      "sheet_03.jpg",
+      "sheet_04.jpg",
+      "sheet_05.jpg",
+      "sheet_06.jpg"
+    ]
+  },
+  {
+    "id": "video2_rollercoaster_loop",
+    "originalName": "videoplayback_(4).mp4",
+    "title": "Clothoid Roller Coaster Loop",
+    "duration_sec": 63.211,
+    "width": 360,
+    "height": 640,
+    "aspect_ratio": "360x640",
+    "fps_raw": "30/1",
+    "avg_fps_raw": "30/1",
+    "nb_frames": 1895,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "bitrate_kbps": 622,
+    "scene_cuts_count": 1,
+    "scene_cuts_sec": [
+      21
+    ],
+    "avg_shot_duration_sec": 31.61,
+    "audio_stats": {
+      "mean_volume_db": -16.8,
+      "max_volume_db": -2.1,
+      "silences": []
+    },
+    "top_colors": [
+      {
+        "hex": "#2060C0",
+        "rgb": [
+          32,
+          96,
+          192
+        ],
+        "pct": 1.2
+      },
+      {
+        "hex": "#203040",
+        "rgb": [
+          32,
+          48,
+          64
+        ],
+        "pct": 1.19
+      },
+      {
+        "hex": "#203070",
+        "rgb": [
+          32,
+          48,
+          112
+        ],
+        "pct": 1.13
+      },
+      {
+        "hex": "#3070D0",
+        "rgb": [
+          48,
+          112,
+          208
+        ],
+        "pct": 1.01
+      },
+      {
+        "hex": "#103070",
+        "rgb": [
+          16,
+          48,
+          112
+        ],
+        "pct": 0.99
+      },
+      {
+        "hex": "#3080E0",
+        "rgb": [
+          48,
+          128,
+          224
+        ],
+        "pct": 0.93
+      },
+      {
+        "hex": "#203050",
+        "rgb": [
+          32,
+          48,
+          80
+        ],
+        "pct": 0.88
+      },
+      {
+        "hex": "#102030",
+        "rgb": [
+          16,
+          32,
+          48
+        ],
+        "pct": 0.82
+      },
+      {
+        "hex": "#606070",
+        "rgb": [
+          96,
+          96,
+          112
+        ],
+        "pct": 0.76
+      },
+      {
+        "hex": "#2070D0",
+        "rgb": [
+          32,
+          112,
+          208
+        ],
+        "pct": 0.75
+      },
+      {
+        "hex": "#4080E0",
+        "rgb": [
+          64,
+          128,
+          224
+        ],
+        "pct": 0.75
+      },
+      {
+        "hex": "#5090E0",
+        "rgb": [
+          80,
+          144,
+          224
+        ],
+        "pct": 0.73
+      },
+      {
+        "hex": "#4090E0",
+        "rgb": [
+          64,
+          144,
+          224
+        ],
+        "pct": 0.72
+      },
+      {
+        "hex": "#409030",
+        "rgb": [
+          64,
+          144,
+          48
+        ],
+        "pct": 0.7
+      },
+      {
+        "hex": "#609060",
+        "rgb": [
+          96,
+          144,
+          96
+        ],
+        "pct": 0.7
+      },
+      {
+        "hex": "#2050B0",
+        "rgb": [
+          32,
+          80,
+          176
+        ],
+        "pct": 0.66
+      },
+      {
+        "hex": "#102060",
+        "rgb": [
+          16,
+          32,
+          96
+        ],
+        "pct": 0.65
+      },
+      {
+        "hex": "#505060",
+        "rgb": [
+          80,
+          80,
+          96
+        ],
+        "pct": 0.63
+      }
+    ],
+    "extracted_frames_2fps": 126,
+    "contact_sheets": [
+      "sheet_01.jpg",
+      "sheet_02.jpg",
+      "sheet_03.jpg",
+      "sheet_04.jpg",
+      "sheet_05.jpg",
+      "sheet_06.jpg",
+      "sheet_07.jpg"
+    ]
+  },
+  {
+    "id": "video3_railroad_gaps",
+    "originalName": "videoplayback_(5).mp4",
+    "title": "Railroad Thermal Expansion Gaps",
+    "duration_sec": 65.216,
+    "width": 360,
+    "height": 640,
+    "aspect_ratio": "360x640",
+    "fps_raw": "30/1",
+    "avg_fps_raw": "30/1",
+    "nb_frames": 1955,
+    "video_codec": "h264",
+    "audio_codec": "aac",
+    "audio_sample_rate": 48000,
+    "audio_channels": 2,
+    "bitrate_kbps": 620,
+    "scene_cuts_count": 1,
+    "scene_cuts_sec": [
+      44.033
+    ],
+    "avg_shot_duration_sec": 32.61,
+    "audio_stats": {
+      "mean_volume_db": -16.8,
+      "max_volume_db": -2.2,
+      "silences": []
+    },
+    "top_colors": [
+      {
+        "hex": "#202030",
+        "rgb": [
+          32,
+          32,
+          48
+        ],
+        "pct": 0.86
+      },
+      {
+        "hex": "#201020",
+        "rgb": [
+          32,
+          16,
+          32
+        ],
+        "pct": 0.82
+      },
+      {
+        "hex": "#302030",
+        "rgb": [
+          48,
+          32,
+          48
+        ],
+        "pct": 0.8
+      },
+      {
+        "hex": "#403040",
+        "rgb": [
+          64,
+          48,
+          64
+        ],
+        "pct": 0.63
+      },
+      {
+        "hex": "#503030",
+        "rgb": [
+          80,
+          48,
+          48
+        ],
+        "pct": 0.6
+      },
+      {
+        "hex": "#806060",
+        "rgb": [
+          128,
+          96,
+          96
+        ],
+        "pct": 0.59
+      },
+      {
+        "hex": "#603030",
+        "rgb": [
+          96,
+          48,
+          48
+        ],
+        "pct": 0.57
+      },
+      {
+        "hex": "#906060",
+        "rgb": [
+          144,
+          96,
+          96
+        ],
+        "pct": 0.56
+      },
+      {
+        "hex": "#A07060",
+        "rgb": [
+          160,
+          112,
+          96
+        ],
+        "pct": 0.53
+      },
+      {
+        "hex": "#705050",
+        "rgb": [
+          112,
+          80,
+          80
+        ],
+        "pct": 0.53
+      },
+      {
+        "hex": "#907070",
+        "rgb": [
+          144,
+          112,
+          112
+        ],
+        "pct": 0.52
+      },
+      {
+        "hex": "#604040",
+        "rgb": [
+          96,
+          64,
+          64
+        ],
+        "pct": 0.51
+      },
+      {
+        "hex": "#F08030",
+        "rgb": [
+          240,
+          128,
+          48
+        ],
+        "pct": 0.49
+      },
+      {
+        "hex": "#503040",
+        "rgb": [
+          80,
+          48,
+          64
+        ],
+        "pct": 0.48
+      },
+      {
+        "hex": "#B08070",
+        "rgb": [
+          176,
+          128,
+          112
+        ],
+        "pct": 0.47
+      },
+      {
+        "hex": "#202040",
+        "rgb": [
+          32,
+          32,
+          64
+        ],
+        "pct": 0.47
+      },
+      {
+        "hex": "#805050",
+        "rgb": [
+          128,
+          80,
+          80
+        ],
+        "pct": 0.46
+      },
+      {
+        "hex": "#403050",
+        "rgb": [
+          64,
+          48,
+          80
+        ],
+        "pct": 0.46
+      }
+    ],
+    "extracted_frames_2fps": 130,
+    "contact_sheets": [
+      "sheet_01.jpg",
+      "sheet_02.jpg",
+      "sheet_03.jpg",
+      "sheet_04.jpg",
+      "sheet_05.jpg",
+      "sheet_06.jpg",
+      "sheet_07.jpg"
+    ]
+  }
+]
