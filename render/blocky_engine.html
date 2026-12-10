@@ -330,6 +330,391 @@ function drawKitchenGross(c, t) {
   }
 }
 
+function drawHomeOffice(c, t, routerAlert = false) {
+  c.fillStyle = '#E0E7FF'; c.fillRect(0, 0, W, 1240);
+  // Window
+  c.fillStyle = '#93C5FD'; c.strokeStyle = INK; c.lineWidth = 7;
+  c.fillRect(620, 260, 340, 360); c.strokeRect(620, 260, 340, 360);
+  c.beginPath(); c.moveTo(790, 260); c.lineTo(790, 620); c.moveTo(620, 440); c.lineTo(960, 440); c.stroke();
+  // Wood floor
+  c.fillStyle = '#C89B6B'; c.fillRect(0, 1240, W, 680);
+  c.beginPath(); c.moveTo(0, 1240); c.lineTo(W, 1240); c.stroke();
+  // Desk
+  c.fillStyle = '#5C3A21'; c.beginPath(); c.roundRect(90, 1220, 900, 140, 18); c.fill(); c.stroke();
+  // Wi-Fi Router on desk with pulsing waves!
+  c.fillStyle = '#1E293B'; c.beginPath(); c.roundRect(170, 1148, 170, 72, 14); c.fill(); c.stroke();
+  c.strokeStyle = '#1E293B'; c.lineWidth = 10;
+  c.beginPath(); c.moveTo(210, 1148); c.lineTo(195, 1055); c.moveTo(300, 1148); c.lineTo(315, 1055); c.stroke();
+  // Blinking LEDs
+  for (let i = 0; i < 4; i++) {
+    c.fillStyle = routerAlert ? (Math.sin(t * 14 + i) > 0 ? '#EF4444' : '#7F1D1D') : '#4ADE80';
+    c.beginPath(); c.arc(205 + i * 32, 1184, 8, 0, Math.PI * 2); c.fill();
+  }
+  // Pulsing Wi-Fi arcs above router
+  c.strokeStyle = routerAlert ? '#EF4444' : '#22C55E'; c.lineWidth = 9;
+  for (let w = 1; w <= 3; w++) {
+    const r = 34 * w + ((t * 45) % 24);
+    c.beginPath(); c.arc(255, 1045, r, Math.PI * 1.2, Math.PI * 1.8); c.stroke();
+  }
+  // Laptop on desk
+  c.fillStyle = '#94A3B8'; c.strokeStyle = INK; c.lineWidth = 6;
+  c.beginPath(); c.roundRect(680, 1085, 220, 135, 12); c.fill(); c.stroke();
+  c.fillStyle = '#0F172A'; c.fillRect(696, 1100, 188, 105);
+  c.fillStyle = '#4ADE80'; c.font = '900 30px monospace'; c.textAlign = 'center';
+  c.fillText('<CODE/>', 790, 1158);
+}
+
+function drawLivingRoomTV(c, t, showQr = true) {
+  c.fillStyle = '#FEF3C7'; c.fillRect(0, 0, W, 1320);
+  c.fillStyle = '#92400E'; c.fillRect(0, 1320, W, 600);
+  c.strokeStyle = INK; c.lineWidth = 7;
+  c.beginPath(); c.moveTo(0, 1320); c.lineTo(W, 1320); c.stroke();
+  // Giant Wall Smart TV
+  c.fillStyle = '#111827'; c.beginPath(); c.roundRect(90, 260, 900, 560, 26); c.fill(); c.stroke();
+  c.fillStyle = showQr ? '#FFFFFF' : '#1E3A8A';
+  c.fillRect(120, 290, 840, 500);
+  if (showQr) {
+    // Red warning bar + Giant QR Code Pix R$ 2.400!
+    c.fillStyle = '#DC2626'; c.fillRect(120, 290, 840, 105);
+    c.fillStyle = '#FFFFFF'; c.font = '900 40px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('REDE DO VIZINHO PÃO-DURO', W / 2, 342, 790);
+    // Stylized QR matrix on left
+    const qx = 185, qy = 435, qcell = 26;
+    c.fillStyle = '#111827';
+    for (let r = 0; r < 11; r++) {
+      for (let col = 0; col < 11; col++) {
+        const corner = (r < 3 && col < 3) || (r < 3 && col > 7) || (r > 7 && col < 3);
+        if (corner || hash(r * 17 + col * 31) > 0.45) {
+          c.fillRect(qx + col * qcell, qy + r * qcell, qcell - 3, qcell - 3);
+        }
+      }
+    }
+    // Price readout on right
+    c.fillStyle = '#16A34A'; c.font = '900 66px Arial'; c.textAlign = 'center';
+    c.fillText('PIX R$ 2.400', 715, 535, 420);
+    c.fillStyle = '#1E293B'; c.font = '800 36px Arial';
+    c.fillText('24 MESES ATRASADOS', 715, 625, 420);
+  }
+}
+
+function drawBankVIP(c, t, phoneRinging = false, hideSign = false) {
+  // Luxury Marble Private Bank Lobby
+  c.fillStyle = '#F8FAFC'; c.fillRect(0, 0, W, 1280);
+  // Gold marble columns
+  for (const px of [50, 910]) {
+    c.fillStyle = '#E2E8F0'; c.strokeStyle = INK; c.lineWidth = 7;
+    c.fillRect(px, 160, 120, 1120); c.strokeRect(px, 160, 120, 1120);
+    c.fillStyle = '#D4A03E'; c.fillRect(px - 12, 160, 144, 48); c.strokeRect(px - 12, 160, 144, 48);
+  }
+  // Header plaque AGÊNCIA PRIVATE (hidden when heroTitle is displayed)
+  if (!hideSign) {
+    c.fillStyle = '#1E293B'; c.strokeStyle = '#D4A03E'; c.lineWidth = 10;
+    c.beginPath(); c.roundRect(220, 210, 640, 115, 20); c.fill(); c.stroke();
+    c.fillStyle = '#FDE047'; c.font = '900 48px Georgia, serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('AGÊNCIA PRIVATE', W / 2, 270, 580);
+  }
+
+  // Glossy Dark Floor
+  c.fillStyle = '#CBD5E1'; c.fillRect(0, 1280, W, 640);
+  c.strokeStyle = INK; c.lineWidth = 7;
+  c.beginPath(); c.moveTo(0, 1280); c.lineTo(W, 1280); c.stroke();
+
+  // VIP Executive Desk
+  c.fillStyle = '#3B2314'; c.beginPath(); c.roundRect(140, 1240, 800, 165, 20); c.fill(); c.stroke();
+  // Red Hotline Phone on desk!
+  c.save();
+  const rx = phoneRinging ? Math.sin(t * 55) * 10 : 0;
+  const ry = phoneRinging ? -Math.abs(Math.sin(t * 32)) * 18 : 0;
+  c.translate(820 + rx, 1205 + ry);
+  c.fillStyle = '#DC2626'; c.strokeStyle = INK; c.lineWidth = 6;
+  c.beginPath(); c.roundRect(-55, -24, 110, 58, 14); c.fill(); c.stroke();
+  c.beginPath(); c.roundRect(-64, -46, 128, 28, 12); c.fill(); c.stroke();
+  if (phoneRinging) {
+    c.fillStyle = '#EF4444'; c.strokeStyle = '#FFF'; c.lineWidth = 10;
+    c.font = '900 44px Arial'; c.textAlign = 'center';
+    c.strokeText('TRIIIM!', 0, -76); c.fillText('TRIIIM!', 0, -76);
+  }
+  c.restore();
+}
+
+function drawWorkshop(c, t, hideSign = false) {
+  c.fillStyle = '#E2E8F0'; c.fillRect(0, 0, W, 1240);
+  // Overhead bright shop lights
+  for (const lx of [260, 820]) {
+    c.fillStyle = '#FEF9C3'; c.strokeStyle = INK; c.lineWidth = 6;
+    c.fillRect(lx - 150, 130, 300, 32); c.strokeRect(lx - 150, 130, 300, 32);
+  }
+  // Shop Header Banner AUTO PRIME (hidden when heroTitle is displayed)
+  if (!hideSign) {
+    c.fillStyle = '#0F172A'; c.strokeStyle = '#38BDF8'; c.lineWidth = 10;
+    c.beginPath(); c.roundRect(230, 230, 620, 118, 20); c.fill(); c.stroke();
+    c.fillStyle = '#38BDF8'; c.font = '900 56px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('AUTO PRIME', W / 2, 292, 560);
+  }
+
+  // Hydraulic red lift pillars
+  for (const px of [120, 900]) {
+    c.fillStyle = '#DC2626'; c.strokeStyle = INK; c.lineWidth = 7;
+    c.fillRect(px, 440, 60, 800); c.strokeRect(px, 440, 60, 800);
+  }
+  // Gray epoxy garage floor
+  c.fillStyle = '#64748B'; c.fillRect(0, 1240, W, 680);
+  c.strokeStyle = INK; c.lineWidth = 7;
+  c.beginPath(); c.moveTo(0, 1240); c.lineTo(W, 1240); c.stroke();
+  c.fillStyle = '#FACC15'; c.fillRect(0, 1240, W, 22);
+}
+
+function drawFuseProp(c, u, t) {
+  const sc = crvOvershoot(clamp(u * 2.5));
+  c.save(); c.translate(W / 2, 760); c.scale(sc, sc);
+  // Glowing aura
+  const g = c.createRadialGradient(0, 0, 20, 0, 0, 250);
+  g.addColorStop(0, 'rgba(56,189,248,0.65)'); g.addColorStop(1, 'rgba(56,189,248,0)');
+  c.fillStyle = g; c.beginPath(); c.arc(0, 0, 250, 0, Math.PI * 2); c.fill();
+  // Automotive Blade Fuse (20A Blue)
+  c.fillStyle = '#38BDF8'; c.strokeStyle = INK; c.lineWidth = 10;
+  c.beginPath(); c.roundRect(-110, -110, 220, 155, 22); c.fill(); c.stroke();
+  // Metal prongs
+  c.fillStyle = '#CBD5E1';
+  c.fillRect(-75, 45, 46, 95); c.strokeRect(-75, 45, 46, 95);
+  c.fillRect(29, 45, 46, 95); c.strokeRect(29, 45, 46, 95);
+  c.fillStyle = '#FFFFFF'; c.font = '900 58px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText('20A', 0, -32);
+  // Green price tag R$ 20
+  c.fillStyle = '#16A34A'; c.beginPath(); c.roundRect(-115, -215, 230, 82, 18); c.fill(); c.stroke();
+  c.fillStyle = '#FFFFFF'; c.font = '900 46px Arial'; c.fillText('R$ 20', 0, -172);
+  drawSparkle(c, -135, -135, 24, t, '#FDE047');
+  drawSparkle(c, 140, -110, 20, t + 1, '#FFF');
+  c.restore();
+}
+
+// --- LOTE 3 BACKGROUNDS & PROPS (MARMITA, ATELIÊ, BARBEARIA, AVENIDA) ---
+function drawBreakroom(c, t, hideSign = false) {
+  c.fillStyle = '#F8FAFC'; c.fillRect(0, 0, W, 1250);
+  // Subtle kitchen wall tiles
+  c.strokeStyle = 'rgba(148,163,184,0.28)'; c.lineWidth = 3;
+  for (let x = 0; x < W; x += 108) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, 1250); c.stroke(); }
+  for (let y = 0; y < 1250; y += 108) { c.beginPath(); c.moveTo(0, y); c.lineTo(W, y); c.stroke(); }
+
+  if (!hideSign) {
+    c.fillStyle = '#1E293B'; c.strokeStyle = '#38BDF8'; c.lineWidth = 9;
+    c.beginPath(); c.roundRect(280, 195, 520, 102, 20); c.fill(); c.stroke();
+    c.fillStyle = '#FFFFFF'; c.font = '900 46px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('COPA DA EMPRESA', W / 2, 248, 470);
+  }
+
+  // Tall stainless steel office fridge on left
+  c.fillStyle = '#CBD5E1'; c.strokeStyle = INK; c.lineWidth = 7;
+  c.beginPath(); c.roundRect(70, 480, 280, 770, 22); c.fill(); c.stroke();
+  c.beginPath(); c.moveTo(70, 770); c.lineTo(350, 770); c.stroke();
+  c.fillStyle = '#475569'; c.fillRect(310, 620, 16, 110); c.fillRect(310, 815, 16, 140);
+  // Sticky note on fridge: "MARMITAS"
+  c.fillStyle = '#FEF08A'; c.fillRect(120, 560, 150, 96); c.strokeRect(120, 560, 150, 96);
+  c.fillStyle = INK; c.font = '900 20px Arial'; c.textAlign = 'center';
+  c.fillText('NÃO PEGUE', 195, 598, 134);
+  c.fillText('SEM NOME!', 195, 628, 134);
+
+  // Counter + Microwave on right
+  c.fillStyle = '#94A3B8'; c.fillRect(670, 940, 350, 310); c.strokeRect(670, 940, 350, 310);
+  c.fillStyle = '#334155'; c.beginPath(); c.roundRect(710, 760, 270, 180, 16); c.fill(); c.stroke();
+  c.fillStyle = '#0F172A'; c.fillRect(732, 790, 165, 120);
+  c.fillStyle = '#4ADE80'; c.font = '900 24px monospace'; c.fillText('01:30', 935, 825);
+
+  // Floor
+  c.fillStyle = '#CBD5E1'; c.fillRect(0, 1250, W, 670);
+  c.strokeStyle = INK; c.lineWidth = 7;
+  c.beginPath(); c.moveTo(0, 1250); c.lineTo(W, 1250); c.stroke();
+}
+
+function drawTailorShop(c, t, empty = false, hideSign = false) {
+  c.fillStyle = empty ? '#CBD5E1' : '#FEF3C7'; c.fillRect(0, 0, W, 1250);
+  if (!hideSign) {
+    c.fillStyle = empty ? '#7F1D1D' : '#831843';
+    c.strokeStyle = empty ? '#EF4444' : '#FDE047'; c.lineWidth = 10;
+    c.beginPath(); c.roundRect(190, 200, 700, 118, 22); c.fill(); c.stroke();
+    c.fillStyle = '#FFFFFF'; c.font = '900 50px Georgia, serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(empty ? 'PONTO VAZIO • ALUGA-SE' : 'ATELIÊ DONA NEUZA', W / 2, 260, 640);
+  }
+  if (empty) {
+    // Giant dusty ALUGA-SE glass window
+    c.fillStyle = '#94A3B8'; c.strokeStyle = INK; c.lineWidth = 8;
+    c.fillRect(120, 420, 840, 720); c.strokeRect(120, 420, 840, 720);
+    c.fillStyle = '#DC2626'; c.beginPath(); c.roundRect(260, 560, 560, 165, 18); c.fill(); c.stroke();
+    c.fillStyle = '#FFFFFF'; c.font = '900 72px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('ALUGA-SE', W / 2, 625);
+    c.font = '800 32px Arial'; c.fillText('11 MESES SEM INQUILINO', W / 2, 688);
+  } else {
+    // Fabric shelf on left + Wedding Dress Mannequin on right
+    c.fillStyle = '#B45309'; c.strokeStyle = INK; c.lineWidth = 6;
+    c.fillRect(80, 480, 240, 34); c.strokeRect(80, 480, 240, 34);
+    const rolls = ['#EC4899', '#38BDF8', '#FACC15', '#A855F7'];
+    rolls.forEach((col, i) => {
+      c.fillStyle = col; c.fillRect(96 + i * 54, 415, 44, 65); c.strokeRect(96 + i * 54, 415, 44, 65);
+    });
+    // White bridal dress silhouette on right
+    c.fillStyle = '#FFFFFF'; c.strokeStyle = INK; c.lineWidth = 7;
+    c.beginPath(); c.moveTo(860, 640); c.lineTo(940, 640); c.lineTo(975, 1140); c.lineTo(825, 1140); c.closePath();
+    c.fill(); c.stroke();
+    c.fillStyle = '#FDE047'; c.fillRect(855, 760, 90, 22);
+    // Sewing table
+    c.fillStyle = '#92400E'; c.fillRect(100, 1120, 310, 130); c.strokeRect(100, 1120, 310, 130);
+    c.fillStyle = '#E2E8F0'; c.beginPath(); c.roundRect(145, 1020, 170, 100, 16); c.fill(); c.stroke();
+  }
+  c.fillStyle = empty ? '#64748B' : '#D4A373'; c.fillRect(0, 1250, W, 670);
+  c.strokeStyle = INK; c.lineWidth = 7;
+  c.beginPath(); c.moveTo(0, 1250); c.lineTo(W, 1250); c.stroke();
+}
+
+function drawBarbershop(c, t, vip = true, hideSign = false) {
+  c.fillStyle = vip ? '#111827' : '#FEF3C7'; c.fillRect(0, 0, W, 1250);
+  if (!hideSign) {
+    c.fillStyle = vip ? '#000000' : '#1D4ED8';
+    c.strokeStyle = vip ? '#FACC15' : '#FFFFFF'; c.lineWidth = 10;
+    c.beginPath(); c.roundRect(170, 195, 740, 120, 22); c.fill(); c.stroke();
+    c.fillStyle = vip ? '#FACC15' : '#FFFFFF';
+    c.font = '900 46px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(vip ? 'BARBEARIA VIP • R$ 400' : 'BARBEARIA MATHEUS • R$ 35', W / 2, 256, 680);
+  }
+  // Barber pole on left
+  c.save();
+  c.fillStyle = '#FFFFFF'; c.strokeStyle = INK; c.lineWidth = 6;
+  c.beginPath(); c.roundRect(85, 480, 68, 320, 34); c.fill(); c.stroke();
+  c.save(); c.clip();
+  for (let i = -2; i < 8; i++) {
+    const yy = 480 + ((i * 64 + t * 55) % 440) - 60;
+    c.fillStyle = i % 2 === 0 ? '#EF4444' : '#2563EB';
+    c.beginPath(); c.moveTo(75, yy); c.lineTo(165, yy - 32); c.lineTo(165, yy - 4); c.lineTo(75, yy + 28); c.closePath(); c.fill();
+  }
+  c.restore();
+  c.beginPath(); c.roundRect(85, 480, 68, 320, 34); c.stroke();
+  c.restore();
+
+  // Mirror frame in center
+  c.fillStyle = vip ? '#1F2937' : '#BAE6FD'; c.strokeStyle = vip ? '#FACC15' : INK; c.lineWidth = 9;
+  c.beginPath(); c.roundRect(240, 420, 600, 560, 22); c.fill(); c.stroke();
+
+  // Floor
+  c.fillStyle = vip ? '#1F2937' : '#D6D3D1'; c.fillRect(0, 1250, W, 670);
+  c.strokeStyle = INK; c.lineWidth = 7;
+  c.beginPath(); c.moveTo(0, 1250); c.lineTo(W, 1250); c.stroke();
+}
+
+function drawAvenue(c, t, siren = false) {
+  // Sunset/dusk Salvador Avenue sky
+  const sky = c.createLinearGradient(0, 0, 0, 1180);
+  sky.addColorStop(0, siren ? '#0F172A' : '#FB923C');
+  sky.addColorStop(0.6, siren ? '#1E293B' : '#FDE68A');
+  sky.addColorStop(1, siren ? '#334155' : '#BAE6FD');
+  c.fillStyle = sky; c.fillRect(0, 0, W, 1180);
+
+  // Palm trees & city skyline (Salvador Avenida Paralela!)
+  c.fillStyle = siren ? '#1E293B' : '#94A3B8';
+  for (let i = 0; i < 8; i++) {
+    const bh = 280 + (i % 3) * 120;
+    c.fillRect(i * 145, 1180 - bh, 120, bh);
+  }
+  // Palm tree silhouettes
+  for (const px of [120, 950]) {
+    c.strokeStyle = '#14532D'; c.lineWidth = 18;
+    c.beginPath(); c.moveTo(px, 1180); c.quadraticCurveTo(px + 20, 920, px, 760); c.stroke();
+    c.fillStyle = '#16A34A';
+    for (let a = 0; a < 5; a++) {
+      c.save(); c.translate(px, 760); c.rotate(-1.8 + a * 0.9);
+      c.beginPath(); c.ellipse(55, 0, 68, 18, 0, 0, Math.PI * 2); c.fill(); c.restore();
+    }
+  }
+  // Asphalt Highway
+  c.fillStyle = '#334155'; c.fillRect(0, 1180, W, 740);
+  c.strokeStyle = INK; c.lineWidth = 7;
+  c.beginPath(); c.moveTo(0, 1180); c.lineTo(W, 1180); c.stroke();
+  c.fillStyle = '#FACC15';
+  for (let x = 30; x < W; x += 210) c.fillRect(x, 1520, 115, 18);
+
+  // Flashing Red/Blue Police Siren Glow!
+  if (siren) {
+    const redOn = Math.floor(t * 9) % 2 === 0;
+    const g = c.createRadialGradient(redOn ? 240 : 840, 320, 40, redOn ? 240 : 840, 320, 620);
+    g.addColorStop(0, redOn ? 'rgba(239,68,68,0.68)' : 'rgba(59,130,246,0.68)');
+    g.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+  }
+}
+
+function drawLunchboxProp(c, u, t, label = 'PEDRO', price = 'R$ 15') {
+  const sc = crvOvershoot(clamp(u * 2.5));
+  c.save(); c.translate(W / 2, 740); c.scale(sc, sc);
+  const g = c.createRadialGradient(0, 0, 20, 0, 0, 240);
+  g.addColorStop(0, 'rgba(250,204,21,0.55)'); g.addColorStop(1, 'rgba(250,204,21,0)');
+  c.fillStyle = g; c.beginPath(); c.arc(0, 0, 240, 0, Math.PI * 2); c.fill();
+  // Container body
+  c.fillStyle = '#E2E8F0'; c.strokeStyle = INK; c.lineWidth = 9;
+  c.beginPath(); c.roundRect(-175, -55, 350, 185, 24); c.fill(); c.stroke();
+  // Red airtight lid
+  c.fillStyle = '#EF4444';
+  c.beginPath(); c.roundRect(-195, -95, 390, 56, 20); c.fill(); c.stroke();
+  // White sticky label PEDRO
+  c.fillStyle = '#FFFFFF';
+  c.beginPath(); c.roundRect(-120, -10, 240, 96, 14); c.fill(); c.stroke();
+  c.fillStyle = INK; c.font = '900 48px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText(label, 0, 38, 210);
+  // Price pill on top (auto-measured!)
+  c.font = '900 42px Arial';
+  const pw = Math.max(220, c.measureText(price).width + 68);
+  c.fillStyle = '#16A34A'; c.beginPath(); c.roundRect(-pw / 2, -195, pw, 74, 18); c.fill(); c.stroke();
+  c.fillStyle = '#FFFFFF'; c.fillText(price, 0, -156);
+  drawSparkle(c, -185, -130, 24, t, '#FDE047');
+  drawSparkle(c, 190, -110, 22, t + 1, '#FFF');
+  c.restore();
+}
+
+function drawCheckProp(c, u, t, amount = 'R$ 250.000', recipient = 'BARBEARIA MATHEUS') {
+  const sc = crvOvershoot(clamp(u * 2.4));
+  c.save(); c.translate(W / 2, 740); c.scale(sc, sc);
+  const bw = 820, bh = 360;
+  c.fillStyle = '#FEF9C3'; c.strokeStyle = '#CA8A04'; c.lineWidth = 12;
+  c.beginPath(); c.roundRect(-bw / 2, -bh / 2, bw, bh, 26); c.fill(); c.stroke();
+  c.fillStyle = '#16A34A'; c.fillRect(-bw / 2 + 12, -bh / 2 + 12, bw - 24, 72);
+  c.fillStyle = '#FFFFFF'; c.font = '900 38px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText('PRÊMIO TV • MELHOR BARBEARIA', 0, -bh / 2 + 48, bw - 60);
+  c.fillStyle = '#166534'; c.font = '900 92px Arial';
+  c.fillText(amount, 0, 12, bw - 80);
+  c.fillStyle = '#1E293B'; c.font = '900 38px Arial';
+  c.fillText(`PARA: ${recipient}`, 0, 114, bw - 80);
+  drawSparkle(c, -bw / 2 + 25, -bh / 2 - 12, 28, t, '#FDE047');
+  drawSparkle(c, bw / 2 - 20, bh / 2 + 12, 26, t + 1.1, '#4ADE80');
+  c.restore();
+}
+
+function drawCamMirrorProp(c, u, t) {
+  const sc = crvOvershoot(clamp(u * 2.5));
+  c.save(); c.translate(W / 2, 735); c.scale(sc, sc);
+  // 4K Helmet Cam Viewfinder Frame
+  c.fillStyle = '#0F172A'; c.strokeStyle = '#EF4444'; c.lineWidth = 10;
+  c.beginPath(); c.roundRect(-360, -210, 720, 420, 26); c.fill(); c.stroke();
+  // Blinking REC ● 4K badge
+  if (Math.floor(t * 4) % 2 === 0) {
+    c.fillStyle = '#EF4444'; c.beginPath(); c.arc(-295, -155, 16, 0, Math.PI * 2); c.fill();
+  }
+  c.fillStyle = '#FFFFFF'; c.font = '900 34px monospace'; c.textAlign = 'left'; c.textBaseline = 'middle';
+  c.fillText('REC  4K AO VIVO', -265, -155);
+  // Car Side Mirror with BLACK ELECTRICAL TAPE wrapped around cracked base!
+  c.fillStyle = '#94A3B8'; c.strokeStyle = INK; c.lineWidth = 8;
+  c.beginPath(); c.roundRect(-165, -70, 240, 150, 42); c.fill(); c.stroke();
+  c.fillStyle = '#BAE6FD'; c.beginPath(); c.roundRect(-140, -48, 190, 106, 28); c.fill(); c.stroke();
+  // Arm + Black tape strips!
+  c.fillStyle = '#475569'; c.fillRect(75, -15, 115, 44); c.strokeRect(75, -15, 115, 44);
+  c.fillStyle = '#111118';
+  for (let i = 0; i < 3; i++) {
+    c.save(); c.translate(105 + i * 24, 6); c.rotate(-0.25 + i * 0.22);
+    c.fillRect(-10, -34, 22, 68); c.restore();
+  }
+  // Red callout pill
+  c.fillStyle = '#DC2626'; c.beginPath(); c.roundRect(-245, 112, 490, 72, 18); c.fill(); c.stroke();
+  c.fillStyle = '#FFFFFF'; c.font = '900 38px Arial'; c.textAlign = 'center';
+  c.fillText('COLADO COM FITA PRETA!', 0, 149, 450);
+  c.restore();
+}
+
 function drawFlashbackBg(c, t) {
   const g = c.createLinearGradient(0, 0, 0, H);
   g.addColorStop(0, '#1E1B3A');
@@ -390,7 +775,21 @@ function drawBlockyChar(c, opts) {
     gabriel_moto:   { top: '#EA580C', pants: '#1E293B', stripe: '#FACC15', sleeve: '#EA580C' },
     gabriel_fiscal: { top: '#2563EB', vest: '#FACC15', pants: '#1E293B', sleeve: '#2563EB' },
     inspector:      { top: '#1E3A8A', vest: '#FACC15', pants: '#0F172A', sleeve: '#1E3A8A' },
-    worker:         { top: '#38BDF8', pants: '#334155', sleeve: '#38BDF8' }
+    worker:         { top: '#38BDF8', pants: '#334155', sleeve: '#38BDF8' },
+    lucas:          { top: '#4F46E5', pants: '#1E293B', sleeve: '#4F46E5' },
+    fabio:          { top: '#F97316', pants: '#334155', sleeve: '#F97316', chain: true },
+    osvaldo:        { top: '#93C5FD', pants: '#92400E', sleeve: '#93C5FD', flipflops: true },
+    influencer:     { top: '#EC4899', pants: '#111827', sleeve: '#EC4899', chain: true },
+    clara_casual:   { top: '#14B8A6', pants: '#334155', sleeve: '#14B8A6' },
+    clara_exec:     { top: '#0F172A', pants: '#1E293B', sleeve: '#0F172A', collar: true, tie: '#38BDF8' },
+    claudio:        { top: '#1E40AF', pants: '#1E3A8A', sleeve: '#1E40AF', stripe: '#FACC15' },
+    intern:         { top: '#38BDF8', pants: '#334155', sleeve: '#38BDF8', backpack: true },
+    marta:          { top: '#047857', pants: '#064E3B', sleeve: '#047857', pearls: true },
+    neuza:          { top: '#BE185D', apron: '#FDE047', pants: '#334155', sleeve: '#BE185D' },
+    barber_vip:     { top: '#111827', pants: '#0F172A', sleeve: '#111827', chain: true },
+    barber_simple:  { top: '#2563EB', apron: '#1E3A8A', pants: '#334155', sleeve: '#2563EB' },
+    antonio:        { top: '#B45309', pants: '#1E3A8A', sleeve: '#B45309', boots: true },
+    police:         { top: '#0F172A', pants: '#020617', sleeve: '#0F172A', badge: true }
   };
   const o = outfits[outfit] || outfits.worker;
 
@@ -405,8 +804,16 @@ function drawBlockyChar(c, opts) {
     // 2-tone flat shadow
     c.save(); c.clip();
     c.fillStyle = 'rgba(0,0,0,0.16)'; c.fillRect(10, 0, 26, legH);
-    // Shoe cap
-    c.fillStyle = '#1E1B24'; c.fillRect(-35, legH - 26, 70, 30);
+    // Shoe cap, bright blue Havaianas flip-flop, or muddy brown work boots!
+    if (o.flipflops) {
+      c.fillStyle = skin; c.fillRect(-35, legH - 42, 70, 32);
+      c.fillStyle = '#38BDF8'; c.fillRect(-35, legH - 14, 70, 16);
+    } else if (o.boots) {
+      c.fillStyle = '#78350F'; c.fillRect(-35, legH - 46, 70, 48);
+      c.fillStyle = '#A16207'; c.fillRect(-35, legH - 14, 70, 16);
+    } else {
+      c.fillStyle = '#1E1B24'; c.fillRect(-35, legH - 26, 70, 30);
+    }
     c.restore();
     c.beginPath(); c.roundRect(-30, 0, 60, legH, 16); c.stroke();
     c.restore();
@@ -920,9 +1327,9 @@ function drawGoldPlaque(c, title, line1, line2, u, t) {
 
 // --- EXACT MILLISECOND WORD-BOUNDARY KARAOKE CAPTIONS (SUB-BLOCKY) ---
 function pickWordHighlightColor(word, isQuote) {
-  if (/R\$|Pix|milh|mil|reais|centavo|gorjeta|leilão|escritura|50|500|2|0/i.test(word)) return '#4ADE80'; // Money green
-  if (/Bento|Marcos|Lúcia|Bruno|Gabriel|Ricardo|Faria|Lima|Curitiba|Belo|Horizonte|Bistrô|Ouro/i.test(word)) return '#FBBF24'; // Names/places gold
-  if (/expuls|demit|proibid|interdit|guinch|barata|rasg|estrela|bloque|2012|fiado|congel|branco|atrasad/i.test(word)) return '#F472B6'; // Dramatic pink
+  if (/R\$|Pix|milh|mil|reais|centavo|gorjeta|leilão|escritura|250|50|500|42|20|15|12|35|400|9\.000|6\.000|2\.400|2\.500|4|2|0/i.test(word)) return '#4ADE80'; // Money green
+  if (/Bento|Marcos|Lúcia|Bruno|Gabriel|Ricardo|Lucas|Fábio|Osvaldo|Tiago|Clara|Cláudio|Pedro|Henrique|Marta|Neuza|Sérgio|Kauan|Antônio|Matheus|Rafael|Eduardo|Paulista|Recife|Goiânia|Salvador|Paralela|Marista|Faria|Lima|Curitiba|Belo|Horizonte|Campinas|Florianópolis|Porto|Alegre|Bistrô|Ouro|Private|Prime/i.test(word)) return '#FBBF24'; // Names/places gold
+  if (/expuls|demit|demissão|proibid|interdit|guinch|barata|rasg|estrela|bloque|2012|fiado|congel|branco|atrasad|golpe|fundid|cancel|encerr|chinelo|fusível|marmita|roub|aluguel|aluga|poeira|bota|suja|retrovisor|fita|algemad|preso|extorsão/i.test(word)) return '#F472B6'; // Dramatic pink
   if (isQuote) return '#FDE047';
   return '#4ADE80'; // Default @doutornox active-word mint highlight!
 }
@@ -999,6 +1406,15 @@ function renderSceneSpec(c, spec, u, t) {
   else if (bg === 'garage') drawGarage(c, t);
   else if (bg === 'lobby') drawLobby(c, t, spec.elevOpen ? crvWhipOut(u) : 0);
   else if (bg === 'kitchen') drawKitchenGross(c, t);
+  else if (bg === 'home_office') drawHomeOffice(c, t, !!spec.routerAlert);
+  else if (bg === 'living_room_tv') drawLivingRoomTV(c, t, spec.showQr !== false);
+  else if (bg === 'bank_vip') drawBankVIP(c, t, !!spec.phoneRinging, !!spec.heroTitle);
+  else if (bg === 'workshop') drawWorkshop(c, t, !!spec.heroTitle);
+  else if (bg === 'breakroom') drawBreakroom(c, t, !!spec.heroTitle);
+  else if (bg === 'tailor') drawTailorShop(c, t, !!spec.empty, !!spec.heroTitle);
+  else if (bg === 'barber_vip') drawBarbershop(c, t, true, !!spec.heroTitle);
+  else if (bg === 'barber_simple') drawBarbershop(c, t, false, !!spec.heroTitle);
+  else if (bg === 'avenue') drawAvenue(c, t, !!spec.siren);
   else if (bg === 'flashback') drawFlashbackBg(c, t);
   else if (bg.startsWith('sunburst:')) {
     const [, theme, flt] = bg.split(':');
@@ -1031,6 +1447,10 @@ function renderSceneSpec(c, spec, u, t) {
   if (spec.contract) drawContractTear(c, spec.contract.title, u, !!spec.contract.tear);
   if (spec.phone) drawPhoneCard(c, spec.phone.header, spec.phone.big, spec.phone.accent, spec.phone.sub, u);
   if (spec.plaque) drawGoldPlaque(c, spec.plaque[0], spec.plaque[1], spec.plaque[2], u, t);
+  if (spec.fuseProp) drawFuseProp(c, u, t);
+  if (spec.lunchboxProp) drawLunchboxProp(c, u, t, spec.lunchboxProp.label || 'PEDRO', spec.lunchboxProp.price || 'R$ 15');
+  if (spec.checkProp) drawCheckProp(c, u, t, spec.checkProp.amount || 'R$ 250.000', spec.checkProp.recipient || 'BARBEARIA MATHEUS');
+  if (spec.camMirrorProp) drawCamMirrorProp(c, u, t);
   if (spec.stamp) drawStamp(c, spec.stamp.text, u, spec.stamp.color || '#DC2626', spec.stamp.y || 760);
   if (spec.bubble) drawSpeechBubble(c, spec.bubble.x, spec.bubble.y, spec.bubble.text);
   if (spec.hearts) {
