@@ -31,7 +31,8 @@ Biblioteca completa de engenharia reversa frame a frame baseada nos **3 vídeos 
 5. **[05_narration_speech_audio_and_subtitles.md](05_narration_speech_audio_and_subtitles.md)** — Estrutura de roteiro em 6 atos, cadência de fala (WPM), atuação de diálogo vs narrador, especificação exata de legendas (`SUB-01`), trilha musical e catálogo de Foley/SFX (`SFX-01` a `SFX-14`).
 6. **[06_motion_graphs_and_curves.md](06_motion_graphs_and_curves.md)** — Gráficos de movimento, curvas de velocidade e easing (`CRV-01` a `CRV-12`) medidos em micro-extração de 10fps dos vídeos + seção pronta para importar os presets do artefato **Editor de Curvas** assim que o conteúdo for liberado/compartilhado.
 7. **[07_estilo_2d_blocky_testa_zerada.md](07_estilo_2d_blocky_testa_zerada.md)** — Engenharia reversa completa do vídeo de referência 2D vetorial *blocky* (`Testa Zerada`): personagens modulares de retângulos arredondados, traçado monoline `#2A2633`, painéis/HUD na testa, tipografia com destaque por cor, multi-voz PT-BR e micro-animações 2D.
-8. **[library.json](library.json)** — Base estruturada em JSON para automação de roteiros, storyboards e scripts de animação.
+8. **[08_estilo_2d_chibi_olho_azul.md](08_estilo_2d_chibi_olho_azul.md)** — Engenharia reversa completa do estilo **2D Chibi-Redondo ("Olho Azul" / "Nesta Cidade...")** (`chibi_round`): cabeça redonda larga com orelhas, olhos azuis grandes em 4 camadas com duplo brilho, braços tubulares curvos *rubber-hose*, pernas separadas com sapatos meia-lua, contorno `#2C3144`, vinheta + desfoque DOF de fundo, narração em 1ª pessoa de fábula urbana e legendas `SUB-CHIBI` com palavra ativa em amarelo `#FDE047`.
+9. **[library.json](library.json)** — Base estruturada em JSON para automação de roteiros, storyboards e scripts de animação.
 
 ---
 

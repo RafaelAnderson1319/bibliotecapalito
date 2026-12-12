@@ -1,8 +1,9 @@
 # Biblioteca Palito — Stickman 3D & 2D Blocky Explainer Library
 
-Biblioteca completa de engenharia reversa frame a frame, roteiros (históricos e atuais), expressões, curvas de movimento, perfis vocais e motores de renderização `1080×1920 @ 30fps` cobrindo os **dois estilos validados**:
+Biblioteca completa de engenharia reversa frame a frame, roteiros (históricos e atuais), expressões, curvas de movimento, perfis vocais e motores de renderização `1080×1920 @ 30fps` cobrindo os **três estilos validados**:
 1. **Stickman-Cápsula 2.5D/3D** (cabeça branca redonda + membros palito flexíveis + humor físico)
 2. **2D Blocky Vetorial ("Testa Zerada" / `@doutornox`)** (retângulos arredondados, contorno monoline `#2A2633`, painéis/HUD flutuantes, carimbos e legendas coloridas `SUB-BLOCKY`)
+3. **2D Chibi-Redondo ("Olho Azul" / "Nesta Cidade...")** (`charStyle: 'chibi_round'` — cabeça circular larga com orelhas, olhos azuis 4-camadas com brilho duplo, braços tubulares flexíveis, contorno `#2C3144`, DOF + vinheta suave e legendas amarelas `SUB-CHIBI`)
 
 ---
 
@@ -23,7 +24,8 @@ Biblioteca completa de engenharia reversa frame a frame, roteiros (históricos e
 │   ├── 04_movements_cameras_and_transitions.md   # Atuação (ACT), câmeras (CAM) e transições (TRN)
 │   ├── 05_narration_speech_audio_and_subtitles.md# Fórmula 4 pilares, perfil vocal VO-REF-PTBR, SUB-01 e SFX
 │   ├── 06_motion_graphs_and_curves.md            # 12 curvas de movimento (CRV-01..12)
-│   └── 07_estilo_2d_blocky_testa_zerada.md       # Estilo 2D Blocky ("Testa Zerada" / @doutornox)
+│   ├── 07_estilo_2d_blocky_testa_zerada.md       # Estilo 2D Blocky ("Testa Zerada" / @doutornox)
+│   └── 08_estilo_2d_chibi_olho_azul.md           # Estilo 2D Chibi-Redondo ("Olho Azul" / "Nesta Cidade...")
 ├── scripts/
 │   ├── roteiro_01_maratona_1904.md               # Maratona Olímpica 1904 (48 cenas)
 │   ├── roteiro_02_caca_proprios_tiros_1956.md    # Piloto que abateu o próprio caça (1956)
@@ -36,7 +38,11 @@ Biblioteca completa de engenharia reversa frame a frame, roteiros (históricos e
 │   ├── roteiro_09_marmita_roubada_2026.md        # A Marmita Roubada — São Paulo (2026)
 │   ├── roteiro_10_aluguel_dobro_2025.md          # O Aluguel em Dobro — Recife (2025)
 │   ├── roteiro_11_barbearia_400_2026.md          # A Barbearia de R$ 400 — Goiânia (2026)
-│   └── roteiro_12_retrovisor_12mil_2026.md       # O Retrovisor de R$ 12 Mil — Salvador (2026)
+│   ├── roteiro_12_retrovisor_12mil_2026.md       # O Retrovisor de R$ 12 Mil — Salvador (2026)
+│   ├── roteiro_13_piscina_um_metro_2026.md       # A Piscina de 1 Metro — Brasília (2026, <= 60s)
+│   ├── roteiro_14_poltrona_14a_2026.md           # A Poltrona 14A — Rio de Janeiro (2026, <= 60s)
+│   ├── roteiro_15_velhinho_da_barra_2026.md      # O Velhinho da Barra — Vitória (2026, <= 60s)
+│   └── roteiro_16_fotos_casamento_2026.md        # As 1.200 Fotos do Casamento — Fortaleza (2026, <= 60s)
 ├── analysis/
 │   ├── extract_all.mjs                           # Script Node + ffmpeg para extração frame a frame
 │   └── extracted/summary.json                    # Metadados, cortes, loudness e paletas extraídas
@@ -44,7 +50,7 @@ Biblioteca completa de engenharia reversa frame a frame, roteiros (históricos e
 │   ├── stage_maratona.html                       # Motor Canvas Stickman-Cápsula (1080x1920)
 │   ├── make_audio_maratona.cjs                   # Áudio + SFX (Maratona)
 │   ├── render_maratona.cjs                       # Renderizador MP4 (Maratona)
-│   ├── blocky_engine.html                        # Motor Vetorial 2D Blocky reutilizável ("Testa Zerada")
+│   ├── blocky_engine.html                        # Motor Vetorial 2D com opção 'blocky' e 'chibi_round'
 │   ├── projects_3_videos.cjs                     # Cenas declarativas do Lote 1 (vídeos 1–3)
 │   ├── build_3_videos.cjs                        # Pipeline em lote (Lote 1) com WordBoundary sync
 │   ├── projects_3_videos_lote2.cjs               # Cenas declarativas do Lote 2 (vídeos 4–6)
@@ -52,18 +58,16 @@ Biblioteca completa de engenharia reversa frame a frame, roteiros (históricos e
 │   ├── make_covers_lote2.cjs                     # Gerador de capas 1080x1920 (Lote 2)
 │   ├── projects_4_videos_lote3.cjs               # Cenas declarativas do Lote 3 (vídeos 7–10)
 │   ├── build_lote3.cjs                           # Pipeline em lote (Lote 3) com WordBoundary sync
-│   └── make_covers_lote3.cjs                     # Gerador de capas 1080x1920 (Lote 3)
+│   ├── make_covers_lote3.cjs                     # Gerador de capas TikTok/YouTube (Lote 3)
+│   ├── projects_4_videos_lote4.cjs               # Cenas declarativas do Lote 4 (vídeos 11–14, <= 60s)
+│   ├── build_lote4.cjs                           # Pipeline autônomo Lote 4 (trava <= 60s + charStyle)
+│   ├── make_covers_lote4.cjs                     # Gerador de capas YouTube (9:16) e TikTok (3:4) — Lote 4
+│   └── make_preview_chibi.cjs                    # Gerador da prévia visual do estilo chibi_round
 └── output/
+    ├── preview_estilo_chibi_round.png            # Prévia 2x2 do estilo 2D Chibi-Redondo + comparativo
     ├── verify_sheet_maratona_v3.jpg
-    ├── verify_video_01_cafe_faria_lima.jpg
-    ├── verify_video_02_vaga_condominio.jpg
-    ├── verify_video_03_entregador_gorjeta.jpg
-    ├── verify_video_04_senha_wifi.jpg
-    ├── verify_video_05_chinelo_banco.jpg
-    ├── verify_video_06_orcamento_9000.jpg
-    ├── verify_video_07_marmita_roubada.jpg
-    ├── verify_video_08_aluguel_dobro.jpg
-    ├── verify_video_09_barbearia_400.jpg
-    ├── verify_video_10_retrovisor_12mil.jpg
-    ├── capa_04_senha_wifi.png ... capa_10_retrovisor_12mil.png
+    ├── verify_video_01_cafe_faria_lima.jpg ... verify_video_14_fotos_casamento.jpg
+    ├── youtube/                                  # Capas 9:16 + legendas & hashtags virais (Lote 4)
+    ├── tiktok/                                   # Capas 3:4 + legendas & hashtags virais (Lote 4)
+    └── capa_04_senha_wifi.png ... capa_10_retrovisor_12mil.png
 ```

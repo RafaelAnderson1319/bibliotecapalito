@@ -175,6 +175,22 @@
     "narration_style": "staccato_short_sentences_2_to_5_words_plus_0.85s_emotional_pause_before_piano_twist",
     "recommended_voice_engines": ["ElevenLabs Multilingual v2 (exact match to @doutornox)", "msedge-tts pt-BR-AntonioNeural (free local fallback)"]
   },
+  "chibi_round_2d_style_nesta_cidade": {
+    "id": "chibi_round",
+    "module": "08_estilo_2d_chibi_olho_azul.md",
+    "references": [
+      { "file": "ssstik.io_1797103458083.mp4", "title": "Falar Pelas Costas = R$ 1", "duration_sec": 75.82, "resolution": "1080x1920", "audio_mean_db": -22.9, "audio_peak_db": -5.4 },
+      { "file": "ssstik.io_1797103317137.mp4", "title": "O Muro Gigante (Lado Rico vs Pobre)", "duration_sec": 112.70, "resolution": "576x1024", "audio_mean_db": -17.1, "audio_peak_db": -0.8 }
+    ],
+    "outline_hex": "#2C3144",
+    "outline_px_1080p": [5.5, 6.5],
+    "character_shape": "wide_round_head_with_ears_4layer_blue_eyes_rubber_hose_arms_gapped_legs_dome_shoes",
+    "eye_signature": { "sclera": "#FFFFFF", "iris": "#2B6CB0", "iris_ring": "#1E40AF", "pupil": "#111827", "double_specular": true },
+    "expressions": ["happy", "happy_blink", "shock", "sad", "worried", "angry", "smug", "sweat", "stars", "neutral"],
+    "camera_and_vfx": ["opening_zoom_out_dof_clear", "bg_gaussian_blur_dof", "soft_radial_vignette", "vertical_pan_diegetic_word_whiteout", "whip_pan_blur"],
+    "subtitle_style": { "id": "SUB-CHIBI", "inactive_hex": "#FFFFFF", "active_word_hex": "#FDE047", "stroke_hex": "#1E2030", "position_y_pct": 75 },
+    "narration_style": "first_person_surreal_urban_fable_nesta_cidade_155_to_175_wpm_dramatic_pause_before_twist"
+  },
   "formula_4_pillars": [
     "1. Uma história absurda",
     "2. Ano. Lugar. Hora",

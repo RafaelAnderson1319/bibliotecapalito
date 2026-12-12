@@ -715,6 +715,424 @@ function drawCamMirrorProp(c, u, t) {
   c.restore();
 }
 
+// --- LOTE 4 BACKGROUNDS & PROPS (MANSÃO/PISCINA, AVIÃO, ACADEMIA, PRAIA/CASAMENTO) ---
+function drawMansionLot(c, t, opts = {}) {
+  const { invaded = true, newWall = false, hideSign = false } = opts;
+  // Bright Brasilia sky
+  const sky = c.createLinearGradient(0, 0, 0, 1200);
+  sky.addColorStop(0, '#38BDF8'); sky.addColorStop(1, '#BAE6FD');
+  c.fillStyle = sky; c.fillRect(0, 0, W, 1200);
+  // Clouds
+  c.fillStyle = 'rgba(255,255,255,0.88)';
+  for (const [cx, cy, r] of [[180, 210, 56], [235, 200, 72], [295, 215, 52], [790, 180, 60], [855, 175, 76], [915, 190, 50]]) {
+    c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2); c.fill();
+  }
+
+  // Left: Seu Valdir's cozy modest house (DESDE 1982)
+  c.fillStyle = '#FEF3C7'; c.strokeStyle = INK; c.lineWidth = 7;
+  c.fillRect(35, 680, 360, 520); c.strokeRect(35, 680, 360, 520);
+  // Terracotta pitched roof
+  c.fillStyle = '#C2410C';
+  c.beginPath(); c.moveTo(10, 685); c.lineTo(215, 535); c.lineTo(420, 685); c.closePath(); c.fill(); c.stroke();
+  // Door & window
+  c.fillStyle = '#78350F'; c.fillRect(150, 960, 115, 240); c.strokeRect(150, 960, 115, 240);
+  c.fillStyle = '#93C5FD'; c.fillRect(72, 760, 105, 105); c.strokeRect(72, 760, 105, 105);
+  c.fillRect(252, 760, 105, 105); c.strokeRect(252, 760, 105, 105);
+  if (!hideSign) {
+    c.fillStyle = '#14532D'; c.beginPath(); c.roundRect(70, 445, 290, 64, 14); c.fill(); c.stroke();
+    c.fillStyle = '#FEF08A'; c.font = '900 30px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('LOTE • DESDE 1982', 215, 478, 260);
+  }
+
+  // Right: Giant White Modernist Luxury Mansion (R$ 4 MILHÕES)
+  c.fillStyle = '#F8FAFC'; c.strokeStyle = INK; c.lineWidth = 7;
+  c.fillRect(520, 390, 530, 810); c.strokeRect(520, 390, 530, 810);
+  c.fillStyle = '#1E293B'; c.fillRect(500, 365, 570, 38); c.strokeRect(500, 365, 570, 38);
+  // Huge luxury glass panes
+  c.fillStyle = '#7DD3FC';
+  c.fillRect(565, 455, 440, 240); c.strokeRect(565, 455, 440, 240);
+  c.fillRect(565, 755, 440, 310); c.strokeRect(565, 755, 440, 310);
+  c.fillStyle = 'rgba(255,255,255,0.35)';
+  c.beginPath(); c.moveTo(580, 465); c.lineTo(690, 465); c.lineTo(580, 620); c.closePath(); c.fill();
+  if (!hideSign) {
+    c.fillStyle = '#0F172A'; c.strokeStyle = '#4ADE80'; c.lineWidth = 8;
+    c.beginPath(); c.roundRect(575, 255, 420, 82, 16); c.fill(); c.stroke();
+    c.fillStyle = '#4ADE80'; c.font = '900 40px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('MANSÃO R$ 4M', 785, 297, 380);
+  }
+
+  // Ground: green yard left, stone deck right
+  c.fillStyle = '#4ADE80'; c.fillRect(0, 1200, 470, 720);
+  c.fillStyle = '#E2E8F0'; c.fillRect(470, 1200, 610, 720);
+  c.strokeStyle = INK; c.lineWidth = 7;
+  c.beginPath(); c.moveTo(0, 1200); c.lineTo(W, 1200); c.stroke();
+
+  // Infinity Pool invading left across the property line!
+  const poolX = invaded ? 375 : 535;
+  const poolW = invaded ? 595 : 445;
+  c.fillStyle = '#0EA5E9'; c.strokeStyle = '#FFFFFF'; c.lineWidth = 10;
+  c.beginPath(); c.roundRect(poolX, 1255, poolW, 190, 20); c.fill(); c.stroke();
+  // Shimmering water ripples
+  c.strokeStyle = 'rgba(255,255,255,0.55)'; c.lineWidth = 5;
+  for (let i = 0; i < 4; i++) {
+    const wx = poolX + 50 + i * 130 + Math.sin(t * 4 + i) * 18;
+    c.beginPath(); c.moveTo(wx, 1320 + (i % 2) * 45); c.lineTo(wx + 65, 1320 + (i % 2) * 45); c.stroke();
+  }
+
+  if (newWall) {
+    // Shiny new 3-meter wall with golden sign!
+    c.fillStyle = '#F8FAFC'; c.strokeStyle = INK; c.lineWidth = 8;
+    c.fillRect(450, 760, 58, 690); c.strokeRect(450, 760, 58, 690);
+  } else if (invaded) {
+    // Flashing dashed red property line showing 1 METRO invasion!
+    c.save();
+    c.strokeStyle = '#EF4444'; c.lineWidth = 10; c.setLineDash([22, 16]);
+    c.beginPath(); c.moveTo(475, 420); c.lineTo(475, 1540); c.stroke();
+    c.setLineDash([]);
+    // Dimension pill "1 METRO INVADIDO"
+    c.fillStyle = '#DC2626'; c.strokeStyle = '#FFFFFF'; c.lineWidth = 6;
+    c.beginPath(); c.roundRect(275, 1110, 360, 68, 16); c.fill(); c.stroke();
+    c.fillStyle = '#FFFFFF'; c.font = '900 32px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('◀ 1 METRO INVADIDO', 455, 1145, 330);
+    c.restore();
+  }
+}
+
+function drawAirplaneCabin(c, t, opts = {}) {
+  const { firstClass = false, hideSign = false } = opts;
+  // Cabin fuselage curved walls
+  c.fillStyle = firstClass ? '#1E293B' : '#E2E8F0';
+  c.fillRect(0, 0, W, 1280);
+  // Overhead luggage bins
+  c.fillStyle = firstClass ? '#334155' : '#CBD5E1'; c.strokeStyle = INK; c.lineWidth = 7;
+  c.fillRect(0, 0, W, 330); c.strokeRect(-10, -10, W + 20, 340);
+  // Cabin ceiling accent light strip
+  c.fillStyle = firstClass ? '#FDE047' : '#38BDF8';
+  c.fillRect(0, 316, W, 18);
+
+  if (!hideSign) {
+    c.fillStyle = firstClass ? '#0F172A' : '#1D4ED8';
+    c.strokeStyle = firstClass ? '#FACC15' : '#FFFFFF'; c.lineWidth = 9;
+    c.beginPath(); c.roundRect(220, 155, 640, 112, 22); c.fill(); c.stroke();
+    c.fillStyle = firstClass ? '#FACC15' : '#FFFFFF';
+    c.font = '900 46px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(firstClass ? 'CLASSE EXECUTIVA • 1A' : 'CABINE • POLTRONA 14A', W / 2, 212, 580);
+  }
+
+  // Oval Airplane Windows with clouds drifting!
+  const winXs = firstClass ? [240, 840] : [175, 540, 905];
+  for (const wx of winXs) {
+    c.fillStyle = '#FFFFFF'; c.strokeStyle = INK; c.lineWidth = 8;
+    c.beginPath(); c.roundRect(wx - 92, 430, 184, 260, 90); c.fill(); c.stroke();
+    c.save();
+    c.beginPath(); c.roundRect(wx - 74, 448, 148, 224, 74); c.clip();
+    const wSky = c.createLinearGradient(0, 448, 0, 672);
+    wSky.addColorStop(0, firstClass ? '#F59E0B' : '#0284C7');
+    wSky.addColorStop(1, firstClass ? '#FEF08A' : '#BAE6FD');
+    c.fillStyle = wSky; c.fillRect(wx - 80, 445, 160, 235);
+    c.fillStyle = 'rgba(255,255,255,0.88)';
+    const cx = wx - 60 + ((t * 40 + wx) % 160);
+    c.beginPath(); c.arc(cx, 590, 38, 0, Math.PI * 2); c.arc(cx + 35, 585, 44, 0, Math.PI * 2); c.fill();
+    c.restore();
+    c.strokeStyle = INK; c.lineWidth = 6;
+    c.beginPath(); c.roundRect(wx - 74, 448, 148, 224, 74); c.stroke();
+  }
+
+  // Cabin seats in row
+  const seatCol = firstClass ? '#B45309' : '#2563EB';
+  const seatXs = firstClass ? [320, 760] : [200, 540, 880];
+  const seatLabels = firstClass ? ['1A', '1B'] : ['14A', '14B', '14C'];
+  seatXs.forEach((sx, idx) => {
+    const sw = firstClass ? 310 : 250;
+    c.fillStyle = seatCol; c.strokeStyle = INK; c.lineWidth = 7;
+    c.beginPath(); c.roundRect(sx - sw / 2, 770, sw, 470, 36); c.fill(); c.stroke();
+    // White antimacassar headrest cloth
+    c.fillStyle = firstClass ? '#FEF3C7' : '#F8FAFC';
+    c.beginPath(); c.roundRect(sx - sw / 2 + 28, 795, sw - 56, 105, 18); c.fill(); c.stroke();
+    c.fillStyle = INK; c.font = '900 38px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(seatLabels[idx], sx, 848);
+  });
+
+  // Cabin carpeted floor
+  c.fillStyle = firstClass ? '#0F172A' : '#334155';
+  c.fillRect(0, 1240, W, 680);
+  c.strokeStyle = INK; c.lineWidth = 7;
+  c.beginPath(); c.moveTo(0, 1240); c.lineTo(W, 1240); c.stroke();
+}
+
+function drawGym(c, t, opts = {}) {
+  const { ringLight = false, hideSign = false } = opts;
+  c.fillStyle = '#1E293B'; c.fillRect(0, 0, W, 1240);
+  // Energetic diagonal stripe
+  c.fillStyle = '#334155';
+  c.fillRect(0, 370, W, 640);
+  // Giant gym mirror
+  c.fillStyle = '#BAE6FD'; c.strokeStyle = INK; c.lineWidth = 9;
+  c.beginPath(); c.roundRect(120, 410, 840, 560, 20); c.fill(); c.stroke();
+  c.fillStyle = 'rgba(255,255,255,0.32)';
+  c.beginPath(); c.moveTo(150, 420); c.lineTo(310, 420); c.lineTo(150, 740); c.closePath(); c.fill();
+
+  if (!hideSign) {
+    c.fillStyle = '#0F172A'; c.strokeStyle = '#FACC15'; c.lineWidth = 9;
+    c.beginPath(); c.roundRect(210, 185, 660, 114, 22); c.fill(); c.stroke();
+    c.fillStyle = '#FACC15'; c.font = '900 48px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('ACADEMIA • PRAIA DO CANTO', W / 2, 243, 600);
+  }
+
+  // Squat/Bench Rack uprights
+  c.fillStyle = '#EF4444'; c.strokeStyle = INK; c.lineWidth = 7;
+  c.fillRect(230, 560, 36, 680); c.strokeRect(230, 560, 36, 680);
+  c.fillRect(814, 560, 36, 680); c.strokeRect(814, 560, 36, 680);
+  // Dumbbell rack on bottom-left
+  c.fillStyle = '#475569'; c.fillRect(50, 1080, 165, 160); c.strokeRect(50, 1080, 165, 160);
+
+  // Influencer Tripod & Glowing Ring Light on right
+  if (ringLight) {
+    c.strokeStyle = '#94A3B8'; c.lineWidth = 10;
+    c.beginPath(); c.moveTo(930, 780); c.lineTo(930, 1240); c.lineTo(870, 1340); c.moveTo(930, 1240); c.lineTo(990, 1340); c.stroke();
+    c.strokeStyle = '#FFFFFF'; c.lineWidth = 22;
+    c.beginPath(); c.arc(930, 700, 68, 0, Math.PI * 2); c.stroke();
+    c.strokeStyle = '#38BDF8'; c.lineWidth = 6;
+    c.beginPath(); c.arc(930, 700, 79, 0, Math.PI * 2); c.stroke();
+  }
+
+  // Rubber Gym Floor
+  c.fillStyle = '#475569'; c.fillRect(0, 1240, W, 680);
+  c.strokeStyle = INK; c.lineWidth = 7;
+  c.beginPath(); c.moveTo(0, 1240); c.lineTo(W, 1240); c.stroke();
+  c.fillStyle = '#FACC15'; c.fillRect(0, 1240, W, 18);
+}
+
+function drawBeachWedding(c, t, opts = {}) {
+  const { poolMode = false, hideSign = false } = opts;
+  // Starry Fortaleza night sky
+  const sky = c.createLinearGradient(0, 0, 0, 1100);
+  sky.addColorStop(0, '#0F172A'); sky.addColorStop(0.65, '#1E3A8A'); sky.addColorStop(1, '#0284C7');
+  c.fillStyle = sky; c.fillRect(0, 0, W, 1100);
+  // Twinkling stars
+  for (let i = 0; i < 24; i++) {
+    c.fillStyle = 'rgba(254,240,138,0.85)';
+    const sx = hash(i * 13) * W, sy = hash(i * 7) * 520;
+    const r = 3 + (Math.sin(t * 5 + i) > 0 ? 3 : 0);
+    c.beginPath(); c.arc(sx, sy, r, 0, Math.PI * 2); c.fill();
+  }
+  // Warm fairy string lights draped across top
+  c.strokeStyle = '#475569'; c.lineWidth = 5;
+  c.beginPath(); c.moveTo(0, 160); c.quadraticCurveTo(W / 2, 290, W, 160); c.stroke();
+  for (let i = 1; i <= 9; i++) {
+    const u = i / 10;
+    const lx = u * W;
+    const ly = (1 - u) * (1 - u) * 160 + 2 * (1 - u) * u * 290 + u * u * 160;
+    c.fillStyle = '#FEF08A'; c.beginPath(); c.arc(lx, ly + 12, 13, 0, Math.PI * 2); c.fill();
+  }
+
+  // Ocean horizon
+  c.fillStyle = '#0369A1'; c.fillRect(0, 1020, W, 200);
+  c.strokeStyle = 'rgba(255,255,255,0.4)'; c.lineWidth = 5;
+  for (let i = 0; i < 5; i++) {
+    const ox = 80 + i * 210 + Math.sin(t * 2.5 + i) * 24;
+    c.beginPath(); c.moveTo(ox, 1090 + (i % 2) * 40); c.lineTo(ox + 95, 1090 + (i % 2) * 40); c.stroke();
+  }
+
+  // Palm silhouettes
+  for (const px of [95, 985]) {
+    c.strokeStyle = '#14532D'; c.lineWidth = 20;
+    c.beginPath(); c.moveTo(px, 1220); c.quadraticCurveTo(px + (px < 500 ? 30 : -30), 860, px, 640); c.stroke();
+    c.fillStyle = '#15803D';
+    for (let a = 0; a < 5; a++) {
+      c.save(); c.translate(px, 640); c.rotate(-1.9 + a * 0.9);
+      c.beginPath(); c.ellipse(62, 0, 74, 20, 0, 0, Math.PI * 2); c.fill(); c.restore();
+    }
+  }
+
+  if (poolMode) {
+    // Resort deck + bright turquoise swimming pool
+    c.fillStyle = '#D6D3D1'; c.fillRect(0, 1220, W, 700);
+    c.fillStyle = '#06B6D4'; c.strokeStyle = '#FFFFFF'; c.lineWidth = 12;
+    c.beginPath(); c.roundRect(120, 1280, 840, 340, 34); c.fill(); c.stroke();
+  } else {
+    // Floral wedding arch in center
+    c.strokeStyle = '#FEF3C7'; c.lineWidth = 18;
+    c.beginPath(); c.arc(W / 2, 860, 250, Math.PI, 0); c.lineTo(W / 2 + 250, 1220); c.moveTo(W / 2 - 250, 860); c.lineTo(W / 2 - 250, 1220); c.stroke();
+    for (let a = 0; a < 7; a++) {
+      const ang = Math.PI + (a / 6) * Math.PI;
+      c.fillStyle = a % 2 === 0 ? '#F472B6' : '#FFFFFF';
+      c.beginPath(); c.arc(W / 2 + Math.cos(ang) * 250, 860 + Math.sin(ang) * 250, 26, 0, Math.PI * 2); c.fill();
+    }
+    if (!hideSign) {
+      c.fillStyle = 'rgba(15,23,42,0.85)'; c.strokeStyle = '#FDE047'; c.lineWidth = 8;
+      c.beginPath(); c.roundRect(230, 330, 620, 96, 20); c.fill(); c.stroke();
+      c.fillStyle = '#FEF08A'; c.font = '900 42px Georgia, serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText('CASAMENTO • R$ 350 MIL', W / 2, 379, 570);
+    }
+    // Golden sandy beach & wooden dancefloor
+    c.fillStyle = '#E5C697'; c.fillRect(0, 1220, W, 700);
+    c.fillStyle = '#92400E'; c.strokeStyle = INK; c.lineWidth = 7;
+    c.fillRect(140, 1260, 800, 320); c.strokeRect(140, 1260, 800, 320);
+  }
+}
+
+function drawBlueprintProp(c, u, t, label = 'LAUDO OFICIAL • CREA', sub = 'PILAR DA PISCINA NO LOTE') {
+  const sc = crvOvershoot(clamp(u * 2.5));
+  c.save(); c.translate(W / 2, 740); c.scale(sc, sc);
+  const bw = 780, bh = 420;
+  c.fillStyle = '#1E3A8A'; c.strokeStyle = '#FFFFFF'; c.lineWidth = 10;
+  c.beginPath(); c.roundRect(-bw / 2, -bh / 2, bw, bh, 22); c.fill(); c.stroke();
+  // Blueprint grid
+  c.strokeStyle = 'rgba(147,197,253,0.28)'; c.lineWidth = 3;
+  for (let gx = -bw / 2 + 40; gx < bw / 2; gx += 45) { c.beginPath(); c.moveTo(gx, -bh / 2); c.lineTo(gx, bh / 2); c.stroke(); }
+  for (let gy = -bh / 2 + 40; gy < bh / 2; gy += 45) { c.beginPath(); c.moveTo(-bw / 2, gy); c.lineTo(bw / 2, gy); c.stroke(); }
+  // Lot A vs Lot B + invading pool
+  c.strokeStyle = '#FFFFFF'; c.lineWidth = 6;
+  c.strokeRect(-320, -100, 270, 210);
+  c.strokeRect(-50, -100, 370, 210);
+  c.fillStyle = 'rgba(56,189,248,0.85)'; c.fillRect(-130, -55, 290, 120); c.strokeRect(-130, -55, 290, 120);
+  // Flashing red invasion line
+  c.strokeStyle = '#EF4444'; c.lineWidth = 9; c.setLineDash([14, 10]);
+  c.beginPath(); c.moveTo(-50, -120); c.lineTo(-50, 130); c.stroke(); c.setLineDash([]);
+  c.fillStyle = '#FEF08A'; c.font = '900 32px monospace'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText(label, 0, -162, bw - 60);
+  c.fillStyle = '#FFFFFF'; c.font = '900 30px Arial'; c.fillText('PISCINA (+1m)', 15, 6);
+  c.fillStyle = '#DC2626'; c.beginPath(); c.roundRect(-295, 132, 590, 62, 14); c.fill();
+  c.fillStyle = '#FFFFFF'; c.font = '900 32px Arial'; c.fillText(sub, 0, 164, 550);
+  drawSparkle(c, -340, -180, 22, t, '#FDE047');
+  c.restore();
+}
+
+function drawBoardingPassProp(c, u, t, seat = '14A', cls = 'JANELA • PAGO EXTRA', name = 'BEATRIZ') {
+  const sc = crvOvershoot(clamp(u * 2.5));
+  c.save(); c.translate(W / 2, 740); c.scale(sc, sc);
+  const isVip = seat === '1A';
+  const bw = 780, bh = 370;
+  c.fillStyle = '#FFFFFF'; c.strokeStyle = INK; c.lineWidth = 10;
+  c.beginPath(); c.roundRect(-bw / 2, -bh / 2, bw, bh, 26); c.fill(); c.stroke();
+  c.fillStyle = isVip ? '#B45309' : '#1D4ED8';
+  c.beginPath(); c.roundRect(-bw / 2, -bh / 2, bw, 92, [26, 26, 0, 0]); c.fill(); c.stroke();
+  c.fillStyle = '#FFFFFF'; c.font = '900 38px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText(isVip ? 'CARTÃO VIP • CLASSE EXECUTIVA' : 'CARTÃO DE EMBARQUE • GALEÃO', 0, -bh / 2 + 48, bw - 60);
+  c.fillStyle = isVip ? '#D97706' : '#1E3A8A'; c.font = '900 124px Arial';
+  c.fillText(seat, -170, 32);
+  c.fillStyle = INK; c.font = '900 40px Arial'; c.textAlign = 'left';
+  c.fillText(`PASSAGEIRA: ${name}`, -10, -20, 370);
+  c.fillStyle = '#16A34A'; c.font = '900 34px Arial';
+  c.fillText(cls, -10, 44, 370);
+  // Barcode stripes
+  c.fillStyle = INK;
+  for (let b = 0; b < 18; b++) c.fillRect(-10 + b * 19, 92, (b % 3 === 0 ? 11 : 5), 54);
+  if (isVip) { drawSparkle(c, -350, -165, 26, t, '#FDE047'); drawSparkle(c, 350, 160, 24, t + 1, '#4ADE80'); }
+  c.restore();
+}
+
+function drawCaptainBadgeProp(c, u, t) {
+  const sc = crvOvershoot(clamp(u * 2.5));
+  c.save(); c.translate(W / 2, 740); c.scale(sc, sc);
+  const bw = 620, bh = 380;
+  c.fillStyle = '#0F172A'; c.strokeStyle = '#FACC15'; c.lineWidth = 12;
+  c.beginPath(); c.roundRect(-bw / 2, -bh / 2, bw, bh, 26); c.fill(); c.stroke();
+  // 4 Gold Captain Stripes!
+  c.fillStyle = '#FACC15';
+  for (let i = 0; i < 4; i++) c.fillRect(-220, -135 + i * 24, 440, 14);
+  c.fillStyle = '#FFFFFF'; c.font = '900 54px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText('COMANDANTE', 0, 25);
+  c.fillStyle = '#4ADE80'; c.font = '900 38px Arial';
+  c.fillText('BEATRIZ • TRIPULAÇÃO', 0, 108, bw - 60);
+  drawSparkle(c, -280, -165, 26, t, '#FDE047');
+  drawSparkle(c, 280, 155, 24, t + 0.8, '#FFFFFF');
+  c.restore();
+}
+
+function drawBarbellProp(c, u, t, weight = '140 KG', sub = 'TRICAMPEÃO SUL-AMERICANO') {
+  const sc = crvOvershoot(clamp(u * 2.4));
+  const liftY = lerp(80, -25, crvSCurve(clamp(u * 1.4)));
+  c.save(); c.translate(W / 2, 730 + liftY); c.scale(sc, sc);
+  const isHeavy = weight.includes('140');
+  if (isHeavy) {
+    const g = c.createRadialGradient(0, 0, 20, 0, 0, 310);
+    g.addColorStop(0, 'rgba(250,204,21,0.65)'); g.addColorStop(1, 'rgba(250,204,21,0)');
+    c.fillStyle = g; c.beginPath(); c.arc(0, 0, 310, 0, Math.PI * 2); c.fill();
+  }
+  // Olympic steel bar
+  c.fillStyle = '#CBD5E1'; c.strokeStyle = INK; c.lineWidth = 8;
+  c.beginPath(); c.roundRect(-370, -16, 740, 32, 12); c.fill(); c.stroke();
+  // Weight plates (3 per side for 140kg, 1 small for 20kg)
+  const plates = isHeavy
+    ? [[-225, 42, 230, '#EF4444'], [-275, 38, 200, '#2563EB'], [-320, 32, 165, '#FACC15'], [183, 42, 230, '#EF4444'], [237, 38, 200, '#2563EB'], [288, 32, 165, '#FACC15']]
+    : [[-230, 32, 130, '#64748B'], [198, 32, 130, '#64748B']];
+  for (const [px, pw, ph, col] of plates) {
+    c.fillStyle = col; c.beginPath(); c.roundRect(px, -ph / 2, pw, ph, 12); c.fill(); c.stroke();
+  }
+  // Big weight badge
+  c.fillStyle = isHeavy ? '#16A34A' : '#334155';
+  c.beginPath(); c.roundRect(-185, -215, 370, 92, 22); c.fill(); c.stroke();
+  c.fillStyle = '#FFFFFF'; c.font = '900 62px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText(weight, 0, -168);
+  if (sub) {
+    c.fillStyle = '#0F172A'; c.beginPath(); c.roundRect(-295, 145, 590, 68, 16); c.fill(); c.stroke();
+    c.fillStyle = '#FDE047'; c.font = '900 34px Arial'; c.fillText(sub, 0, 180, 550);
+  }
+  if (isHeavy) { drawSparkle(c, -260, -180, 26, t, '#FDE047'); drawSparkle(c, 260, -165, 24, t + 0.9, '#FFF'); }
+  c.restore();
+}
+
+function drawWatermarkPhotoProp(c, u, t, mode = 'unpaid') {
+  const sc = crvOvershoot(clamp(u * 2.5));
+  c.save(); c.translate(W / 2, 740); c.scale(sc, sc);
+  if (mode === 'pool') {
+    // Smartphone plunging into pool with splash!
+    const dy = lerp(-150, 55, crvExpoIn(clamp(u * 1.4)));
+    c.save(); c.translate(0, dy); c.rotate(0.32);
+    c.fillStyle = '#111827'; c.strokeStyle = INK; c.lineWidth = 9;
+    c.beginPath(); c.roundRect(-95, -165, 190, 330, 32); c.fill(); c.stroke();
+    c.fillStyle = '#38BDF8'; c.beginPath(); c.roundRect(-78, -135, 156, 270, 18); c.fill();
+    c.fillStyle = '#FFFFFF'; c.font = '900 32px Arial'; c.textAlign = 'center'; c.fillText('iPhone', 0, 0);
+    c.restore();
+    // Water splash arcs!
+    c.fillStyle = '#E0F2FE'; c.strokeStyle = '#0284C7'; c.lineWidth = 7;
+    for (const [sx, sy, r] of [[-140, 110, 34], [-65, 85, 26], [70, 90, 28], [145, 115, 36]]) {
+      c.beginPath(); c.arc(sx, sy - Math.abs(Math.sin(t * 8 + sx)) * 35, r, 0, Math.PI * 2); c.fill(); c.stroke();
+    }
+    c.fillStyle = '#DC2626'; c.strokeStyle = '#FFFFFF'; c.lineWidth = 6;
+    c.beginPath(); c.roundRect(-220, 145, 440, 74, 18); c.fill(); c.stroke();
+    c.fillStyle = '#FFFFFF'; c.font = '900 42px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('SPLASH! PERDEU TUDO', 0, 183, 400);
+  } else {
+    // Framed wedding photo card (1.200 FOTOS)
+    const bw = 760, bh = 460;
+    c.fillStyle = '#FFFFFF'; c.strokeStyle = INK; c.lineWidth = 10;
+    c.beginPath(); c.roundRect(-bw / 2, -bh / 2, bw, bh, 22); c.fill(); c.stroke();
+    // Photo inner sunset beach scene
+    const g = c.createLinearGradient(0, -195, 0, 165);
+    g.addColorStop(0, '#FDBA74'); g.addColorStop(0.65, '#BAE6FD'); g.addColorStop(1, '#E5C697');
+    c.fillStyle = g; c.fillRect(-bw / 2 + 26, -bh / 2 + 26, bw - 52, bh - 110);
+    // Cute blocky bride & groom silhouettes inside photo
+    c.fillStyle = '#1E293B'; c.beginPath(); c.roundRect(-125, -55, 90, 175, 18); c.fill();
+    c.fillStyle = '#E5B289'; c.beginPath(); c.roundRect(-120, -135, 80, 82, 18); c.fill();
+    c.fillStyle = '#FFFFFF'; c.strokeStyle = INK; c.lineWidth = 5;
+    c.beginPath(); c.roundRect(35, -55, 95, 175, 20); c.fill(); c.stroke();
+    c.fillStyle = '#E8B894'; c.beginPath(); c.roundRect(42, -135, 80, 82, 18); c.fill(); c.stroke();
+    drawHeart(c, 0, -110, 0.72, '#FB7185');
+    // Footer text
+    c.fillStyle = INK; c.font = '900 32px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(mode === 'clean' ? 'ÁLBUM LIBERADO • 1.200 FOTOS ✓' : 'GALERIA DA FAMÍLIA • 1.200 FOTOS', 0, bh / 2 - 42, bw - 60);
+
+    if (mode === 'unpaid') {
+      // Giant diagonal red watermark banner across the faces!
+      c.save(); c.rotate(-0.22);
+      c.fillStyle = 'rgba(220,38,38,0.92)'; c.strokeStyle = '#FFFFFF'; c.lineWidth = 8;
+      c.beginPath(); c.roundRect(-360, -72, 720, 144, 18); c.fill(); c.stroke();
+      c.fillStyle = '#FFFFFF'; c.font = '900 54px Arial';
+      c.fillText('AMOSTRA NÃO PAGA', 0, -16, 670);
+      c.fillStyle = '#FEF08A'; c.font = '900 30px Arial';
+      c.fillText('PAGAMENTO PENDENTE', 0, 38, 670);
+      c.restore();
+    } else {
+      drawSparkle(c, -340, -200, 26, t, '#FDE047');
+      drawSparkle(c, 340, 180, 24, t + 1, '#4ADE80');
+    }
+  }
+  c.restore();
+}
+
 function drawFlashbackBg(c, t) {
   const g = c.createLinearGradient(0, 0, 0, H);
   g.addColorStop(0, '#1E1B3A');
@@ -728,6 +1146,430 @@ function drawFlashbackBg(c, t) {
     c.fillStyle = 'rgba(253,224,71,0.35)';
     c.beginPath(); c.arc(x, y, 5 + (i % 3) * 4, 0, Math.PI * 2); c.fill();
   }
+}
+
+// --- 2D CHIBI-REDONDO CHARACTER RIG ("OLHO AZUL" / "NESTA CIDADE" — CHAR-CHIBI-2D) ---
+function drawChibiChar(c, opts) {
+  const {
+    x = W / 2, y = 1320, scale = 1, t = 0,
+    skin = '#EBC09A',
+    outfit = 'casual_red',
+    hair = 'spiky',          // spiky, bun, afro, white_sides, ponytail, slick, bangs, cap, pilot_cap, helmet, crown, straw_hat
+    hairColor = null,
+    glasses = false,
+    mustache = false,
+    beard = false,
+    expr = 'happy',          // happy, happy_blink, neutral, angry, shock, sad, worried, stars, smug, sweat
+    pose = 'idle',           // idle, walk, wave, point, hands_up, sad_slump, hold_box
+    flipX = false,
+    lookX = 0,               // -1..1 horizontal eye gaze
+    lookY = 0,               // -1..1 vertical eye gaze
+    coinsInPocket = false,
+    badge = null,
+    badgeColor = '#FDE047',
+    talking = false
+  } = opts;
+
+  const C_INK = '#2C3144';
+  c.save();
+  c.translate(x, y);
+  if (flipX) c.scale(-1, 1);
+  c.scale(scale, scale);
+
+  const bob = pose === 'walk' ? Math.abs(Math.sin(t * 10)) * 12 : Math.sin(t * 3.6) * 3.5;
+
+  // Ground shadow
+  c.fillStyle = 'rgba(0,0,0,0.20)';
+  c.beginPath(); c.ellipse(0, 8, 90, 18, 0, 0, Math.PI * 2); c.fill();
+
+  const legH = 128, torsoH = 160, torsoW = 164;
+  const hipY = -legH - bob;
+  const torsoY = hipY - torsoH + 10;
+  const headRx = 94, headRy = 82;
+  const headCy = torsoY - headRy + 18;
+
+  const chibiOutfits = {
+    casual_red:     { top: '#DF483B', sleeve: '#DF483B', pants: '#3B4861', shoe: '#5A4035', pocket: true },
+    casual_blue:    { top: '#3B82C4', sleeve: '#3B82C4', pants: '#475569', shoe: '#5A4035', pocket: true },
+    casual_green:   { top: '#43A069', sleeve: '#43A069', pants: '#C9BA98', shoe: '#7C4A2D', pocket: true },
+    casual_orange:  { top: '#F0983E', sleeve: '#F0983E', pants: '#3B4861', shoe: '#E2E8F0', pocket: true },
+    casual_yellow:  { top: '#E8C547', sleeve: '#E8C547', pants: '#3B4861', shoe: '#C84B4B', pocket: true },
+    casual_purple:  { top: '#8B62B8', sleeve: '#8B62B8', pants: '#3B4861', shoe: '#5A4035', pocket: true },
+    overalls:       { top: '#DF483B', sleeve: '#DF483B', pants: '#3668B8', shoe: '#7C4A2D', overalls: '#3668B8' },
+    teacher:        { top: '#44A8C4', sleeve: '#44A8C4', pants: '#3B4E73', shoe: '#7C4A2D', skirt: '#3B4E73', pocket: true },
+    baker:          { top: '#F8FAFC', sleeve: '#F8FAFC', pants: '#475569', shoe: '#334155', apron: '#EFE9DC' },
+    princess:       { top: '#F393BD', sleeve: '#F393BD', pants: '#E2E8F0', shoe: '#EC4899', skirt: '#F393BD', pocket: true },
+    // Seamless compatibility with existing Blocky outfit IDs!
+    suit:           { top: '#5B6B82', sleeve: '#5B6B82', pants: '#334155', shoe: '#2A2633', collar: true, tie: '#DC2626' },
+    investor:       { top: '#1E3A5F', sleeve: '#1E3A5F', pants: '#0F172A', shoe: '#1E1B24', collar: true, tie: '#F59E0B' },
+    valdir:         { top: '#43A069', sleeve: '#43A069', pants: '#B6A88A', shoe: '#7C4A2D', pocket: true },
+    builder:        { top: '#2B4C8C', sleeve: '#2B4C8C', pants: '#1E293B', shoe: '#2A2633', collar: true, tie: '#FACC15' },
+    hoodie:         { top: '#6366F1', sleeve: '#6366F1', pants: '#334155', shoe: '#E2E8F0', pocket: true },
+    captain:        { top: '#1E293B', sleeve: '#1E293B', pants: '#0F172A', shoe: '#111827', collar: true, tie: '#0F172A', stripe: '#FACC15' },
+    attendant:      { top: '#2563EB', sleeve: '#2563EB', pants: '#1E293B', shoe: '#1E293B', tie: '#FDE047' },
+    arnaldo:        { top: '#64748B', sleeve: '#64748B', pants: '#334155', shoe: '#475569', pocket: true },
+    gym_bro:        { top: '#1E2433', sleeve: skin,      pants: '#0F172A', shoe: '#EC4899', stripe: '#EC4899' },
+    photographer:   { top: '#3B4861', sleeve: '#3B4861', pants: '#1E293B', shoe: '#334155', stripe: '#38BDF8', pocket: true },
+    groom:          { top: '#1E2433', sleeve: '#1E2433', pants: '#0F172A', shoe: '#111827', collar: true, tie: '#FFFFFF' },
+    police:         { top: '#1E293B', sleeve: '#1E293B', pants: '#0F172A', shoe: '#111827', badge: true },
+    bento:          { top: '#F8FAFC', sleeve: '#F8FAFC', pants: '#3B4861', shoe: '#5A4035', apron: '#8B5A2B' },
+    worker:         { top: '#3B82C4', sleeve: '#3B82C4', pants: '#3B4861', shoe: '#5A4035', pocket: true }
+  };
+  const o = chibiOutfits[outfit] || chibiOutfits.casual_blue;
+  const hCol = hairColor || (hair === 'white_sides' ? '#E2E8F0' : hair === 'bun' ? '#4A5568' : hair === 'afro' ? '#1E1B18' : '#5C3824');
+
+  // --- 1. SLIM GAPPED LEGS + DOME SHOES ---
+  const legAng = pose === 'walk' ? Math.sin(t * 10) * 0.28 : 0;
+  for (const [side, ang] of [[-1, legAng], [1, -legAng]]) {
+    c.save();
+    c.translate(side * 34, hipY);
+    c.rotate(ang);
+    c.fillStyle = o.pants; c.strokeStyle = C_INK; c.lineWidth = 6;
+    c.lineJoin = 'round'; c.lineCap = 'round';
+    c.fillRect(-21, 0, 42, legH - 12);
+    c.fillStyle = 'rgba(0,0,0,0.10)'; c.fillRect(6, 0, 15, legH - 12);
+    c.strokeRect(-21, 0, 42, legH - 12);
+    // Dome shoe (half-circle rounded top + flat sole!)
+    c.fillStyle = o.shoe || '#7C4A2D';
+    c.beginPath();
+    c.arc(side * 4, legH, 30, Math.PI, 0);
+    c.closePath(); c.fill(); c.stroke();
+    c.restore();
+  }
+
+  // --- 2. CURVED FLEXIBLE RUBBER-HOSE ARMS ---
+  const drawChibiArm = (side) => {
+    const sx = side * (torsoW / 2 - 4);
+    const sy = torsoY + 34;
+    let cx = side * (torsoW / 2 + 20), cy = torsoY + 95;
+    let ex = side * (torsoW / 2 + 12), ey = torsoY + 150;
+    if (pose === 'hands_up') {
+      // Iconic symmetrical U-curve arms raised in joy (vid2_full_1.png!)
+      cx = side * (torsoW / 2 + 52); cy = torsoY + 24;
+      ex = side * (torsoW / 2 + 34); ey = torsoY - 122 + Math.sin(t * 8 + side) * 6;
+    } else if (pose === 'wave' && side === 1) {
+      cx = torsoW / 2 + 54; cy = torsoY + 18;
+      ex = torsoW / 2 + 44 + Math.sin(t * 12) * 14; ey = torsoY - 102;
+    } else if (pose === 'point' && side === 1) {
+      cx = torsoW / 2 + 65; cy = torsoY + 26;
+      ex = torsoW / 2 + 122; ey = torsoY + 16;
+    } else if (pose === 'walk') {
+      const sw = Math.sin(t * 10) * 28 * side;
+      cx = side * (torsoW / 2 + 18); cy = torsoY + 92;
+      ex = side * (torsoW / 2 + 14) + sw; ey = torsoY + 144;
+    } else if (pose === 'sad_slump') {
+      cx = side * (torsoW / 2 + 14); cy = torsoY + 105;
+      ex = side * (torsoW / 2 - 4); ey = torsoY + 154;
+    } else {
+      ex += Math.sin(t * 3.6 + side) * 3;
+    }
+
+    c.save();
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    // Outer outline stroke
+    c.strokeStyle = C_INK; c.lineWidth = 38;
+    c.beginPath(); c.moveTo(sx, sy); c.quadraticCurveTo(cx, cy, ex, ey); c.stroke();
+    // Inner sleeve color stroke
+    c.strokeStyle = o.sleeve; c.lineWidth = 26;
+    c.beginPath(); c.moveTo(sx, sy); c.quadraticCurveTo(cx, cy, ex, ey); c.stroke();
+    // Cute circular hand at tip
+    c.fillStyle = skin; c.strokeStyle = C_INK; c.lineWidth = 6;
+    c.beginPath(); c.arc(ex, ey, 18, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.restore();
+  };
+  drawChibiArm(-1);
+  drawChibiArm(1);
+
+  // --- 3. TORSO (Rounded Shoulders + Pocket / Overalls / Skirt / Apron) ---
+  c.save();
+  c.fillStyle = o.top; c.strokeStyle = C_INK; c.lineWidth = 6; c.lineJoin = 'round';
+  c.beginPath(); c.roundRect(-torsoW / 2, torsoY, torsoW, torsoH, [44, 44, 10, 10]); c.fill();
+  c.save(); c.clip();
+  // Soft storybook right/bottom shading
+  c.fillStyle = 'rgba(0,0,0,0.09)';
+  c.fillRect(torsoW / 2 - 22, torsoY, 26, torsoH);
+  c.fillRect(-torsoW / 2, torsoY + torsoH - 12, torsoW, 14);
+
+  if (o.overalls) {
+    // Blue denim overalls with straps, 2 yellow buttons & stitched chest pocket (vid2_full_1.png!)
+    c.fillStyle = o.overalls; c.strokeStyle = C_INK; c.lineWidth = 5;
+    c.fillRect(-torsoW / 2, torsoY + 62, torsoW, torsoH - 62);
+    c.strokeRect(-torsoW / 2, torsoY + 62, torsoW, torsoH - 62);
+    // Straps
+    c.fillRect(-58, torsoY, 26, 68); c.strokeRect(-58, torsoY, 26, 68);
+    c.fillRect(32, torsoY, 26, 68); c.strokeRect(32, torsoY, 26, 68);
+    // Yellow buttons
+    c.fillStyle = '#FACC15';
+    c.beginPath(); c.arc(-45, torsoY + 62, 10, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.beginPath(); c.arc(45, torsoY + 62, 10, 0, Math.PI * 2); c.fill(); c.stroke();
+    // Stitched chest pocket
+    c.fillStyle = '#2A559C';
+    c.beginPath(); c.roundRect(-28, torsoY + 80, 56, 36, 8); c.fill(); c.stroke();
+  }
+  if (o.apron) {
+    c.fillStyle = o.apron; c.strokeStyle = C_INK; c.lineWidth = 5;
+    c.fillRect(-56, torsoY + 38, 112, torsoH - 38); c.strokeRect(-56, torsoY + 38, 112, torsoH - 38);
+    c.beginPath(); c.roundRect(-26, torsoY + 82, 52, 34, 8); c.stroke();
+  }
+  if (o.collar) {
+    c.fillStyle = '#FFFFFF'; c.strokeStyle = C_INK; c.lineWidth = 5;
+    c.beginPath(); c.moveTo(-26, torsoY); c.lineTo(26, torsoY); c.lineTo(0, torsoY + 52); c.closePath(); c.fill(); c.stroke();
+  }
+  if (o.tie) {
+    c.fillStyle = o.tie; c.strokeStyle = C_INK; c.lineWidth = 4;
+    c.beginPath(); c.moveTo(-9, torsoY + 18); c.lineTo(9, torsoY + 18); c.lineTo(13, torsoY + 110); c.lineTo(0, torsoY + 130); c.lineTo(-13, torsoY + 110); c.closePath(); c.fill(); c.stroke();
+  }
+  if (o.stripe) {
+    c.fillStyle = o.stripe; c.fillRect(-torsoW / 2, torsoY + 90, torsoW, 22);
+  }
+  c.restore();
+  c.beginPath(); c.roundRect(-torsoW / 2, torsoY, torsoW, torsoH, [44, 44, 10, 10]); c.stroke();
+
+  // Signature Front Center Pocket (with optional peeking R$ 1 coins like vid1_full_1.png!)
+  if (o.pocket) {
+    if (coinsInPocket) {
+      for (const [cx, cy] of [[-14, torsoY + 94], [4, torsoY + 90], [18, torsoY + 94]]) {
+        c.fillStyle = '#FACC15'; c.strokeStyle = C_INK; c.lineWidth = 4;
+        c.beginPath(); c.arc(cx, cy, 18, 0, Math.PI * 2); c.fill(); c.stroke();
+        c.fillStyle = '#E2E8F0'; c.beginPath(); c.arc(cx, cy, 11, 0, Math.PI * 2); c.fill();
+      }
+    }
+    c.fillStyle = o.top; c.strokeStyle = C_INK; c.lineWidth = 5;
+    c.beginPath(); c.roundRect(-30, torsoY + 94, 60, 40, 10); c.fill(); c.stroke();
+  }
+
+  // Optional Trapezoid Skirt (teacher / princess)
+  if (o.skirt) {
+    c.fillStyle = o.skirt; c.strokeStyle = C_INK; c.lineWidth = 6;
+    c.beginPath();
+    c.moveTo(-torsoW / 2, torsoY + torsoH - 22);
+    c.lineTo(torsoW / 2, torsoY + torsoH - 22);
+    c.lineTo(torsoW / 2 + 18, torsoY + torsoH + 34);
+    c.lineTo(-torsoW / 2 - 18, torsoY + torsoH + 34);
+    c.closePath(); c.fill(); c.stroke();
+  }
+  c.restore();
+
+  // --- 4. WIDE ROUND HEAD + SIDE EARS ---
+  c.save();
+  c.translate(0, headCy);
+
+  // Back hair shapes (bun / ponytail / afro back)
+  if (hair === 'bun') {
+    c.fillStyle = hCol; c.strokeStyle = C_INK; c.lineWidth = 6;
+    c.beginPath(); c.arc(0, -headRy - 20, 34, 0, Math.PI * 2); c.fill(); c.stroke();
+  } else if (hair === 'ponytail') {
+    c.fillStyle = hairColor || '#C9823A'; c.strokeStyle = C_INK; c.lineWidth = 6;
+    c.beginPath(); c.moveTo(headRx - 10, -34); c.quadraticCurveTo(headRx + 46, -16, headRx + 28, 42);
+    c.quadraticCurveTo(headRx + 6, 18, headRx - 8, 8); c.closePath(); c.fill(); c.stroke();
+  }
+
+  // Cute rounded side ears!
+  for (const side of [-1, 1]) {
+    c.fillStyle = skin; c.strokeStyle = C_INK; c.lineWidth = 6;
+    c.beginPath(); c.ellipse(side * (headRx - 2), 4, 17, 22, side * 0.15, 0, Math.PI * 2); c.fill(); c.stroke();
+  }
+
+  // Main wide oval head
+  c.fillStyle = skin; c.strokeStyle = C_INK; c.lineWidth = 6;
+  c.beginPath(); c.ellipse(0, 0, headRx, headRy, 0, 0, Math.PI * 2); c.fill();
+  c.save(); c.clip();
+  // Subtle lower rim shading
+  c.fillStyle = 'rgba(0,0,0,0.07)';
+  c.beginPath(); c.ellipse(0, 14, headRx, headRy, 0, 0, Math.PI); c.fill();
+  // Organic front hairline cap
+  if (['spiky', 'slick', 'bangs', 'ponytail', 'bun'].includes(hair)) {
+    c.fillStyle = hair === 'ponytail' ? (hairColor || '#C9823A') : hCol;
+    c.beginPath();
+    c.ellipse(0, -headRy + 12, headRx + 6, 46, 0, 0, Math.PI * 2);
+    c.fill();
+    c.strokeStyle = C_INK; c.lineWidth = 5; c.stroke();
+  } else if (hair === 'white_sides') {
+    // Subtle white rim on bald top (vid1_full_1.png!)
+    c.fillStyle = '#F1F5F9';
+    c.fillRect(-52, -headRy, 104, 12);
+  }
+  c.restore();
+  c.beginPath(); c.ellipse(0, 0, headRx, headRy, 0, 0, Math.PI * 2); c.stroke();
+
+  // Top Hair Silhouettes (Spiky tufts / Afro curls / Elder side tufts / Hats!)
+  if (hair === 'spiky') {
+    c.fillStyle = hCol; c.strokeStyle = C_INK; c.lineWidth = 6; c.lineJoin = 'round'; c.lineCap = 'round';
+    c.beginPath();
+    c.moveTo(-48, -headRy + 12);
+    c.lineTo(-28, -headRy - 22); c.lineTo(-8, -headRy - 2);
+    c.lineTo(12, -headRy - 34);  c.lineTo(26, -headRy - 6);
+    c.lineTo(48, -headRy - 20);  c.lineTo(48, -headRy + 12);
+    c.fill(); c.stroke();
+  } else if (hair === 'afro') {
+    c.fillStyle = hCol; c.strokeStyle = C_INK; c.lineWidth = 6;
+    const puffs = [[-78, -26, 26], [-62, -62, 30], [-22, -82, 32], [22, -82, 32], [62, -62, 30], [78, -26, 26]];
+    for (const [px, py, pr] of puffs) { c.beginPath(); c.arc(px, py, pr, 0, Math.PI * 2); c.fill(); c.stroke(); }
+  } else if (hair === 'white_sides') {
+    c.fillStyle = '#F8FAFC'; c.strokeStyle = C_INK; c.lineWidth = 6;
+    for (const side of [-1, 1]) {
+      c.beginPath();
+      c.ellipse(side * (headRx - 10), -26, 18, 34, side * -0.25, 0, Math.PI * 2);
+      c.fill(); c.stroke();
+    }
+  } else if (hair === 'crown') {
+    c.fillStyle = '#FACC15'; c.strokeStyle = C_INK; c.lineWidth = 6;
+    c.beginPath();
+    c.moveTo(-44, -headRy + 4); c.lineTo(-54, -headRy - 48); c.lineTo(-18, -headRy - 20);
+    c.lineTo(0, -headRy - 56); c.lineTo(18, -headRy - 20); c.lineTo(54, -headRy - 48);
+    c.lineTo(44, -headRy + 4); c.closePath(); c.fill(); c.stroke();
+  } else if (hair === 'straw_hat') {
+    c.fillStyle = '#EAB308'; c.strokeStyle = C_INK; c.lineWidth = 6;
+    c.beginPath(); c.ellipse(0, -headRy + 10, headRx + 36, 20, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.beginPath(); c.arc(0, -headRy + 6, 58, Math.PI, 0); c.closePath(); c.fill(); c.stroke();
+  } else if (hair === 'cap' || hair === 'pilot_cap') {
+    c.fillStyle = '#1E293B'; c.strokeStyle = C_INK; c.lineWidth = 6;
+    c.beginPath(); c.roundRect(-headRx + 4, -headRy - 24, headRx * 2 - 8, 46, 20); c.fill(); c.stroke();
+    c.fillStyle = '#FACC15'; c.beginPath(); c.arc(0, -headRy - 4, 11, 0, Math.PI * 2); c.fill();
+  }
+
+  // Rosy coral cheeks
+  c.fillStyle = 'rgba(239,108,108,0.44)';
+  c.beginPath(); c.ellipse(-54, 24, 16, 9, 0, 0, Math.PI * 2); c.fill();
+  c.beginPath(); c.ellipse(54, 24, 16, 9, 0, 0, Math.PI * 2); c.fill();
+
+  // --- 5. SIGNATURE 4-LAYER BIG BLUE EYES ---
+  const blink = ((t + x * 0.007) % 2.6) < 0.11 && !['shock', 'stars', 'angry', 'happy_blink'].includes(expr);
+  const lx = clamp(lookX, -1, 1) * 8;
+  const ly = clamp(lookY, -1, 1) * 6;
+
+  if (blink || expr === 'happy_blink') {
+    c.strokeStyle = C_INK; c.lineWidth = 6.5; c.lineCap = 'round';
+    c.beginPath(); c.arc(-34, 2, 18, Math.PI * 1.12, Math.PI * 1.88); c.stroke();
+    c.beginPath(); c.arc(34, 2, 18, Math.PI * 1.12, Math.PI * 1.88); c.stroke();
+  } else if (expr === 'stars') {
+    for (const ex of [-34, 34]) {
+      c.fillStyle = '#FFFFFF'; c.strokeStyle = C_INK; c.lineWidth = 5;
+      c.beginPath(); c.arc(ex, -2, 25, 0, Math.PI * 2); c.fill(); c.stroke();
+      drawSparkle(c, ex, -2, 18, t, '#FDE047');
+    }
+  } else {
+    for (const ex of [-34, 34]) {
+      // Layer 1: Big white sclera
+      c.fillStyle = '#FFFFFF'; c.strokeStyle = C_INK; c.lineWidth = 5;
+      c.beginPath(); c.arc(ex, -2, 26, 0, Math.PI * 2); c.fill(); c.stroke();
+      // Layer 2: Outer dark royal-blue iris ring
+      c.fillStyle = '#1E40AF';
+      c.beginPath(); c.arc(ex + lx, -2 + ly, 16.5, 0, Math.PI * 2); c.fill();
+      // Layer 3: Vibrant blue iris
+      c.fillStyle = '#3B82F6';
+      c.beginPath(); c.arc(ex + lx, -2 + ly, 13.5, 0, Math.PI * 2); c.fill();
+      // Layer 4: Black pupil + double specular white highlights!
+      c.fillStyle = '#111827';
+      c.beginPath(); c.arc(ex + lx, -2 + ly, expr === 'shock' || expr === 'sweat' ? 6 : 7.8, 0, Math.PI * 2); c.fill();
+      c.fillStyle = '#FFFFFF';
+      c.beginPath(); c.arc(ex + lx - 5.5, -2 + ly - 5.5, 4.8, 0, Math.PI * 2); c.fill();
+      c.beginPath(); c.arc(ex + lx + 5.5, -2 + ly + 5.0, 2.3, 0, Math.PI * 2); c.fill();
+
+      // Eyelid cut for smug / angry
+      if (expr === 'smug') {
+        c.fillStyle = skin; c.fillRect(ex - 28, -30, 56, 20);
+        c.strokeStyle = C_INK; c.lineWidth = 5;
+        c.beginPath(); c.moveTo(ex - 25, -10); c.lineTo(ex + 25, -10); c.stroke();
+      }
+    }
+  }
+
+  // Round glasses (red/dark rim like teacher in vid1_full_0.png!)
+  if (glasses) {
+    c.strokeStyle = outfit === 'teacher' ? '#B94A3E' : C_INK; c.lineWidth = 6;
+    c.beginPath(); c.arc(-34, -2, 31, 0, Math.PI * 2); c.stroke();
+    c.beginPath(); c.arc(34, -2, 31, 0, Math.PI * 2); c.stroke();
+    c.beginPath(); c.moveTo(-3, -2); c.lineTo(3, -2); c.stroke();
+  }
+
+  // Colored expressive eyebrows
+  c.strokeStyle = hCol === '#E2E8F0' ? '#94A3B8' : hCol;
+  c.lineWidth = 8; c.lineCap = 'round';
+  if (expr === 'angry') {
+    c.beginPath(); c.moveTo(-54, -40); c.lineTo(-16, -26); c.moveTo(54, -40); c.lineTo(16, -26); c.stroke();
+  } else if (expr === 'sad' || expr === 'worried' || expr === 'sweat') {
+    c.beginPath(); c.moveTo(-54, -30); c.lineTo(-18, -42); c.moveTo(18, -42); c.lineTo(54, -30); c.stroke();
+  } else if (expr === 'shock') {
+    c.beginPath(); c.arc(-34, -36, 18, Math.PI * 1.15, Math.PI * 1.85); c.stroke();
+    c.beginPath(); c.arc(34, -36, 18, Math.PI * 1.15, Math.PI * 1.85); c.stroke();
+  } else {
+    c.beginPath(); c.arc(-34, -30, 20, Math.PI * 1.18, Math.PI * 1.82); c.stroke();
+    c.beginPath(); c.arc(34, -30, 20, Math.PI * 1.18, Math.PI * 1.82); c.stroke();
+  }
+
+  // Delicate little curved nose
+  c.strokeStyle = 'rgba(44,49,68,0.62)'; c.lineWidth = 3.5; c.lineCap = 'round';
+  c.beginPath(); c.arc(0, 18, 6, 0.15 * Math.PI, 0.85 * Math.PI); c.stroke();
+
+  // Fluffy white beard/mustache (Seu Osvaldo / Seu Abel)
+  if (beard) {
+    c.fillStyle = '#F8FAFC'; c.strokeStyle = C_INK; c.lineWidth = 5;
+    c.beginPath(); c.arc(0, 44, 46, 0, Math.PI); c.quadraticCurveTo(-48, 30, -28, 34);
+    c.quadraticCurveTo(0, 28, 28, 34); c.quadraticCurveTo(48, 30, 46, 44); c.fill(); c.stroke();
+  } else if (mustache) {
+    c.fillStyle = '#F8FAFC'; c.strokeStyle = C_INK; c.lineWidth = 4.5;
+    c.beginPath(); c.ellipse(-15, 34, 20, 9, -0.08, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.beginPath(); c.ellipse(15, 34, 20, 9, 0.08, 0, Math.PI * 2); c.fill(); c.stroke();
+  }
+
+  // --- 6. DETAILED STORYBOOK MOUTH ---
+  c.strokeStyle = C_INK; c.lineWidth = 5; c.lineCap = 'round';
+  const talkPhase = talking ? (Math.floor(t * 8) % 2) : 0;
+  if (expr === 'happy' || expr === 'happy_blink' || expr === 'stars' || (talking && talkPhase === 1 && !['sad', 'angry'].includes(expr))) {
+    // Detailed D-smile: burgundy cavity + white upper teeth + pink tongue!
+    c.save();
+    c.beginPath(); c.moveTo(-28, 34); c.lineTo(28, 34); c.arc(0, 34, 28, 0, Math.PI); c.closePath();
+    c.fillStyle = '#6B1D2A'; c.fill();
+    c.save(); c.clip();
+    c.fillStyle = '#FFFFFF'; c.fillRect(-30, 34, 60, 11);
+    c.fillStyle = '#E56B7F'; c.beginPath(); c.ellipse(0, 62, 20, 13, 0, 0, Math.PI * 2); c.fill();
+    c.restore();
+    c.stroke();
+    c.restore();
+  } else if (expr === 'shock') {
+    c.fillStyle = '#6B1D2A';
+    c.beginPath(); c.ellipse(0, 46, 15, 19, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+  } else if (expr === 'worried') {
+    c.beginPath(); c.moveTo(-18, 44); c.quadraticCurveTo(-9, 36, 0, 44); c.quadraticCurveTo(9, 52, 18, 44); c.stroke();
+  } else if (expr === 'sweat') {
+    c.beginPath();
+    for (let i = -22; i <= 22; i += 5.5) {
+      const py = 45 + (Math.round(i / 5.5) % 2 === 0 ? -4 : 4);
+      if (i === -22) c.moveTo(i, py); else c.lineTo(i, py);
+    }
+    c.stroke();
+  } else if (expr === 'sad' || expr === 'angry') {
+    c.beginPath(); c.arc(0, 56, 18, Math.PI * 1.18, Math.PI * 1.82); c.stroke();
+  } else {
+    c.beginPath(); c.arc(0, 36, 16, 0.18 * Math.PI, 0.82 * Math.PI); c.stroke();
+  }
+
+  // Sweat droplets
+  if (expr === 'sweat') {
+    const sy = -36 + ((t * 42) % 24);
+    c.fillStyle = '#60C5FF'; c.strokeStyle = C_INK; c.lineWidth = 4;
+    c.beginPath(); c.moveTo(78, sy - 14); c.quadraticCurveTo(88, sy + 6, 78, sy + 14); c.quadraticCurveTo(68, sy + 6, 78, sy - 14); c.fill(); c.stroke();
+  }
+
+  // Optional forehead HUD badge
+  if (badge) {
+    c.font = '900 30px "Segoe UI", Arial, sans-serif';
+    c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
+    c.strokeStyle = '#1E2030'; c.lineWidth = 10;
+    c.strokeText(badge, 0, -headRy - 48);
+    c.fillStyle = badgeColor;
+    c.fillText(badge, 0, -headRy - 48);
+  }
+
+  c.restore(); // end head
+
+  if (pose === 'hold_box') {
+    c.fillStyle = '#C89B6B'; c.strokeStyle = C_INK; c.lineWidth = 6;
+    c.fillRect(-72, torsoY + 54, 144, 98); c.strokeRect(-72, torsoY + 54, 144, 98);
+  }
+
+  c.restore(); // end chibi char
 }
 
 // --- 2D BLOCKY CHARACTER RIG ("TESTA ZERADA" — CHAR-BLOCKY-2D) ---
@@ -789,7 +1631,17 @@ function drawBlockyChar(c, opts) {
     barber_vip:     { top: '#111827', pants: '#0F172A', sleeve: '#111827', chain: true },
     barber_simple:  { top: '#2563EB', apron: '#1E3A8A', pants: '#334155', sleeve: '#2563EB' },
     antonio:        { top: '#B45309', pants: '#1E3A8A', sleeve: '#B45309', boots: true },
-    police:         { top: '#0F172A', pants: '#020617', sleeve: '#0F172A', badge: true }
+    police:         { top: '#0F172A', pants: '#020617', sleeve: '#0F172A', badge: true },
+    valdir:         { top: '#15803D', pants: '#78716C', sleeve: '#15803D', collar: true },
+    builder:        { top: '#1E3A8A', pants: '#0F172A', sleeve: '#1E3A8A', collar: true, tie: '#FACC15' },
+    hoodie:         { top: '#6366F1', pants: '#1E293B', sleeve: '#6366F1', backpack: true },
+    captain:        { top: '#0F172A', pants: '#020617', sleeve: '#0F172A', collar: true, tie: '#0F172A', stripe: '#FACC15' },
+    attendant:      { top: '#1D4ED8', pants: '#0F172A', sleeve: '#1D4ED8', tie: '#FDE047' },
+    arnaldo:        { top: '#64748B', pants: '#1E293B', sleeve: '#64748B' },
+    gym_bro:        { top: '#111827', pants: '#0F172A', sleeve: '#D99E72', stripe: '#EC4899', chain: true },
+    photographer:   { top: '#334155', pants: '#1E293B', sleeve: '#334155', backpack: true, stripe: '#38BDF8' },
+    groom:          { top: '#0F172A', pants: '#020617', sleeve: '#0F172A', collar: true, tie: '#FFFFFF' },
+    mother_in_law:  { top: '#9D174D', pants: '#500724', sleeve: '#9D174D', pearls: true }
   };
   const o = outfits[outfit] || outfits.worker;
 
@@ -899,10 +1751,13 @@ function drawBlockyChar(c, opts) {
   c.save();
   c.translate(0, headY + headH / 2);
 
-  // Back hair bun (if bun)
+  // Back hair bun (if bun) or dark ponytail (if ponytail)
   if (hair === 'bun') {
     c.fillStyle = '#E2E8F0'; c.strokeStyle = INK; c.lineWidth = 7;
     c.beginPath(); c.arc(0, -headH / 2 - 22, 34, 0, Math.PI * 2); c.fill(); c.stroke();
+  } else if (hair === 'ponytail') {
+    c.fillStyle = '#3B2314'; c.strokeStyle = INK; c.lineWidth = 7;
+    c.beginPath(); c.ellipse(headW / 2 + 12, -18, 24, 48, -0.25, 0, Math.PI * 2); c.fill(); c.stroke();
   }
 
   // Main rounded-square head
@@ -920,6 +1775,9 @@ function drawBlockyChar(c, opts) {
   } else if (hair === 'bun') {
     c.fillStyle = '#E2E8F0';
     c.fillRect(-headW / 2, -headH / 2, headW, 38);
+  } else if (hair === 'ponytail') {
+    c.fillStyle = '#3B2314';
+    c.fillRect(-headW / 2, -headH / 2, headW, 44);
   } else if (hair === 'afro') {
     c.fillStyle = '#1E1B18';
     c.fillRect(-headW / 2, -headH / 2, headW, 42);
@@ -934,10 +1792,15 @@ function drawBlockyChar(c, opts) {
     c.beginPath(); c.roundRect(headW / 2 - 10, -22, 24, 52, 12); c.fill(); c.stroke();
   }
   // Security/Delivery Cap or Helmet
-  if (hair === 'cap') {
-    c.fillStyle = '#1E293B'; c.strokeStyle = INK; c.lineWidth = 7;
-    c.beginPath(); c.roundRect(-headW / 2 - 8, -headH / 2 - 24, headW + 16, 48, 16); c.fill(); c.stroke();
-    c.fillStyle = '#FACC15'; c.beginPath(); c.arc(0, -headH / 2 - 2, 11, 0, Math.PI * 2); c.fill();
+  if (hair === 'cap' || hair === 'pilot_cap') {
+    c.fillStyle = hair === 'pilot_cap' ? '#0F172A' : '#1E293B'; c.strokeStyle = INK; c.lineWidth = 7;
+    c.beginPath(); c.roundRect(-headW / 2 - 12, -headH / 2 - 26, headW + 24, 52, 16); c.fill(); c.stroke();
+    if (hair === 'pilot_cap') {
+      c.fillStyle = '#FACC15'; c.fillRect(-headW / 2 - 6, -headH / 2 + 12, headW + 12, 10);
+      c.beginPath(); c.arc(0, -headH / 2 - 6, 14, 0, Math.PI * 2); c.fill();
+    } else {
+      c.fillStyle = '#FACC15'; c.beginPath(); c.arc(0, -headH / 2 - 2, 11, 0, Math.PI * 2); c.fill();
+    }
   } else if (hair === 'helmet') {
     c.fillStyle = '#DC2626'; c.strokeStyle = INK; c.lineWidth = 7;
     c.beginPath(); c.roundRect(-headW / 2 - 14, -headH / 2 - 26, headW + 28, 72, 28); c.fill(); c.stroke();
@@ -1327,9 +2190,9 @@ function drawGoldPlaque(c, title, line1, line2, u, t) {
 
 // --- EXACT MILLISECOND WORD-BOUNDARY KARAOKE CAPTIONS (SUB-BLOCKY) ---
 function pickWordHighlightColor(word, isQuote) {
-  if (/R\$|Pix|milh|mil|reais|centavo|gorjeta|leilão|escritura|250|50|500|42|20|15|12|35|400|9\.000|6\.000|2\.400|2\.500|4|2|0/i.test(word)) return '#4ADE80'; // Money green
-  if (/Bento|Marcos|Lúcia|Bruno|Gabriel|Ricardo|Lucas|Fábio|Osvaldo|Tiago|Clara|Cláudio|Pedro|Henrique|Marta|Neuza|Sérgio|Kauan|Antônio|Matheus|Rafael|Eduardo|Paulista|Recife|Goiânia|Salvador|Paralela|Marista|Faria|Lima|Curitiba|Belo|Horizonte|Campinas|Florianópolis|Porto|Alegre|Bistrô|Ouro|Private|Prime/i.test(word)) return '#FBBF24'; // Names/places gold
-  if (/expuls|demit|demissão|proibid|interdit|guinch|barata|rasg|estrela|bloque|2012|fiado|congel|branco|atrasad|golpe|fundid|cancel|encerr|chinelo|fusível|marmita|roub|aluguel|aluga|poeira|bota|suja|retrovisor|fita|algemad|preso|extorsão/i.test(word)) return '#F472B6'; // Dramatic pink
+  if (/R\$|Pix|milh|mil|reais|centavo|gorjeta|leilão|escritura|multa|250|350|140|1\.200|800|180|50|500|42|20|15|12|35|400|9\.000|6\.000|3\.500|2\.400|2\.500|quilos|metro|4|2|0/i.test(word)) return '#4ADE80'; // Money/numbers green
+  if (/Bento|Marcos|Lúcia|Bruno|Gabriel|Ricardo|Lucas|Fábio|Osvaldo|Tiago|Clara|Cláudio|Pedro|Henrique|Marta|Neuza|Sérgio|Kauan|Antônio|Matheus|Rafael|Eduardo|Valdir|Rodrigo|Beatriz|Renato|Arnaldo|Peixoto|Igor|Daniel|Gustavo|Paulista|Recife|Goiânia|Salvador|Paralela|Marista|Faria|Lima|Curitiba|Belo|Horizonte|Campinas|Florianópolis|Porto|Alegre|Brasília|Lago|Sul|Galeão|Janeiro|Vitória|Praia|Canto|Fortaleza|Futuro|Bistrô|Ouro|Private|Prime|CREA|Diamante|Executiva|Comandante|14A|1A/i.test(word)) return '#FBBF24'; // Names/places gold
+  if (/expuls|demit|demissão|proibid|interdit|guinch|barata|rasg|estrela|bloque|2012|fiado|congel|branco|atrasad|golpe|fundid|cancel|encerr|chinelo|fusível|marmita|roub|aluguel|aluga|poeira|bota|suja|retrovisor|fita|algemad|preso|extorsão|invadiu|mato|demolir|travou|escoltad|desrespeit|desembarque|humilh|hidroginástica|incêndio|apagou|calote|piscina|pendente|tremendo|chorando/i.test(word)) return '#F472B6'; // Dramatic pink
   if (isQuote) return '#FDE047';
   return '#4ADE80'; // Default @doutornox active-word mint highlight!
 }
@@ -1339,13 +2202,14 @@ function drawSubBlocky(c, project, t) {
   const g = groups.find(gr => t >= gr.s && t <= gr.e);
   if (!g || !g.words || g.words.length === 0) return;
 
+  const isChibiSub = (project.subStyle === 'chibi' || project.charStyle === 'chibi_round');
   const entryU = clamp((t - g.s) / 0.12);
-  const pop = lerp(0.90, 1.0, crvOvershoot(entryU));
+  const pop = lerp(isChibiSub ? 0.94 : 0.90, 1.0, crvOvershoot(entryU));
 
   c.save();
-  c.translate(W / 2, H * 0.72);
+  c.translate(W / 2, H * (isChibiSub ? 0.75 : 0.72));
   c.scale(pop, pop);
-  c.font = '900 72px "Segoe UI", "Arial Black", sans-serif';
+  c.font = isChibiSub ? '900 68px "Segoe UI", "Arial Rounded MT Bold", sans-serif' : '900 72px "Segoe UI", "Arial Black", sans-serif';
   c.textBaseline = 'middle';
   c.lineJoin = 'round';
   c.miterLimit = 2;
@@ -1366,13 +2230,15 @@ function drawSubBlocky(c, project, t) {
   for (let i = 0; i < g.words.length; i++) {
     const w = g.words[i];
     const isActive = (t >= w.s && t <= w.e + 0.04) || (i === g.words.length - 1 && t > w.e);
-    const fillCol = isActive ? pickWordHighlightColor(w.display, g.isQuote) : '#FFFFFF';
+    const fillCol = isActive
+      ? (isChibiSub ? '#FDE047' : pickWordHighlightColor(w.display, g.isQuote))
+      : '#FFFFFF';
 
     c.shadowColor = 'rgba(0,0,0,0.68)';
     c.shadowBlur = 14;
     c.shadowOffsetY = 6;
-    c.strokeStyle = '#18181F';
-    c.lineWidth = 18;
+    c.strokeStyle = isChibiSub ? '#1E2030' : '#18181F';
+    c.lineWidth = isChibiSub ? 16 : 18;
     c.strokeText(w.display, curX, 0);
 
     c.shadowBlur = 0; c.shadowOffsetY = 0;
@@ -1386,19 +2252,29 @@ function drawSubBlocky(c, project, t) {
 
 // --- SCENE COMPOSER (DRIVEN BY DECLARATIVE VISUAL SPEC PER SCENE!) ---
 function renderSceneSpec(c, spec, u, t) {
+  const activeStyle = spec.charStyle || (PROJECT && PROJECT.charStyle) || 'blocky';
   c.save();
   // Camera movement
+  let dynamicBlur = spec.bgBlur || 0;
   if (spec.cam === 'zoomIn') {
     const sc = 1 + 0.14 * crvSCurve(u);
     c.translate(W / 2, H / 2); c.scale(sc, sc); c.translate(-W / 2, -H / 2);
   } else if (spec.cam === 'zoomOut') {
     const sc = 1 + 0.16 * (1 - crvWhipOut(u));
     c.translate(W / 2, H / 2); c.scale(sc, sc); c.translate(-W / 2, -H / 2);
+  } else if (spec.cam === 'openingZoomOut') {
+    // Chibi signature opening: close-up with blurred DOF -> smooth S-curve zoom out clearing focus!
+    const p = crvSCurve(clamp((u - 0.15) / 0.75));
+    const sc = lerp(1.55, 1.0, p);
+    dynamicBlur = lerp(spec.bgBlur ?? 9, 0, p);
+    c.translate(W / 2, H * 0.62); c.scale(sc, sc); c.translate(-W / 2, -H * 0.62);
   } else if (spec.cam === 'shake') {
     c.translate(crvShake(u, 18), crvShake(u + 0.12, 12));
   }
 
-  // 1. Background
+  // 1. Background (with optional DOF blur!)
+  c.save();
+  if (dynamicBlur > 0.2) c.filter = `blur(${dynamicBlur.toFixed(1)}px)`;
   const bg = spec.bg || 'street';
   if (bg === 'street') drawCityStreet(c, t, spec.bgOpts || {});
   else if (bg === 'towerPan') drawCityStreet(c, t, { ...(spec.bgOpts || {}), panY: lerp(280, -240, crvSCurve(u)) });
@@ -1415,11 +2291,16 @@ function renderSceneSpec(c, spec, u, t) {
   else if (bg === 'barber_vip') drawBarbershop(c, t, true, !!spec.heroTitle);
   else if (bg === 'barber_simple') drawBarbershop(c, t, false, !!spec.heroTitle);
   else if (bg === 'avenue') drawAvenue(c, t, !!spec.siren);
+  else if (bg === 'mansion_lot') drawMansionLot(c, t, { ...(spec.bgOpts || {}), hideSign: !!spec.heroTitle });
+  else if (bg === 'airplane_cabin') drawAirplaneCabin(c, t, { ...(spec.bgOpts || {}), hideSign: !!spec.heroTitle });
+  else if (bg === 'gym') drawGym(c, t, { ...(spec.bgOpts || {}), hideSign: !!spec.heroTitle });
+  else if (bg === 'beach_wedding') drawBeachWedding(c, t, { ...(spec.bgOpts || {}), hideSign: !!spec.heroTitle });
   else if (bg === 'flashback') drawFlashbackBg(c, t);
   else if (bg.startsWith('sunburst:')) {
     const [, theme, flt] = bg.split(':');
     drawSunburst(c, t, theme || 'green', flt || null);
   }
+  c.restore();
 
   // 2. Midground Props (behind characters)
   if (spec.cart) drawCoffeeCart(c, spec.cart.x ?? 540, spec.cart.y ?? 1380, spec.cart.scale ?? 1.15, t);
@@ -1430,16 +2311,29 @@ function renderSceneSpec(c, spec, u, t) {
     }
   }
 
-  // 3. Characters (2D Blocky Puppets!)
+  // 3. Characters (Selectable: 'blocky' vs 'chibi_round'!)
   if (spec.chars) {
     for (const ch of spec.chars) {
       const cx = ch.fromX !== undefined ? lerp(ch.fromX, ch.toX, crvSCurve(u)) : (ch.x ?? W / 2);
       const cy = ch.fromY !== undefined ? lerp(ch.fromY, ch.toY, crvSCurve(u)) : (ch.y ?? 1420);
-      drawBlockyChar(c, { ...ch, x: cx, y: cy, t });
+      const st = ch.style || activeStyle;
+      if (st === 'chibi_round') drawChibiChar(c, { ...ch, x: cx, y: cy, t });
+      else drawBlockyChar(c, { ...ch, x: cx, y: cy, t });
     }
   }
 
   // 4. Foreground Props, Panels, Cards & Stamps
+  if (spec.bigWord) {
+    const sc = crvOvershoot(clamp(u * 2.6));
+    c.save(); c.translate(W / 2, spec.bigWordY || 740); c.rotate(-0.04); c.scale(sc, sc);
+    c.font = '900 132px "Segoe UI", "Arial Black", sans-serif';
+    c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
+    c.strokeStyle = '#2C3144'; c.lineWidth = 24;
+    c.strokeText(spec.bigWord, 0, 0, W - 100);
+    c.fillStyle = '#FACC15';
+    c.fillText(spec.bigWord, 0, 0, W - 100);
+    c.restore();
+  }
   if (spec.heroTitle) drawHeroTitleCard(c, spec.heroTitle[0], spec.heroTitle[1], spec.heroTitle[2], u, t);
   if (spec.roleTag) drawRoleTag(c, spec.roleTag);
   if (spec.streetSign) drawStreetSign(c, spec.streetSign[0], spec.streetSign[1], spec.streetSign[2], spec.streetSign[3], spec.streetSign[4]);
@@ -1451,6 +2345,11 @@ function renderSceneSpec(c, spec, u, t) {
   if (spec.lunchboxProp) drawLunchboxProp(c, u, t, spec.lunchboxProp.label || 'PEDRO', spec.lunchboxProp.price || 'R$ 15');
   if (spec.checkProp) drawCheckProp(c, u, t, spec.checkProp.amount || 'R$ 250.000', spec.checkProp.recipient || 'BARBEARIA MATHEUS');
   if (spec.camMirrorProp) drawCamMirrorProp(c, u, t);
+  if (spec.blueprintProp) drawBlueprintProp(c, u, t, spec.blueprintProp.label, spec.blueprintProp.sub);
+  if (spec.boardingPassProp) drawBoardingPassProp(c, u, t, spec.boardingPassProp.seat, spec.boardingPassProp.cls, spec.boardingPassProp.name);
+  if (spec.captainBadgeProp) drawCaptainBadgeProp(c, u, t);
+  if (spec.barbellProp) drawBarbellProp(c, u, t, spec.barbellProp.weight, spec.barbellProp.sub);
+  if (spec.watermarkPhotoProp) drawWatermarkPhotoProp(c, u, t, spec.watermarkPhotoProp.mode);
   if (spec.stamp) drawStamp(c, spec.stamp.text, u, spec.stamp.color || '#DC2626', spec.stamp.y || 760);
   if (spec.bubble) drawSpeechBubble(c, spec.bubble.x, spec.bubble.y, spec.bubble.text);
   if (spec.hearts) {
@@ -1466,6 +2365,20 @@ function renderSceneSpec(c, spec, u, t) {
     }
   }
   if (spec.rainOverlay) drawRain(c, t);
+
+  // Storybook soft vignette when chibi_round style is active!
+  if (activeStyle === 'chibi_round' || spec.vignette) {
+    const vg = c.createRadialGradient(W / 2, H * 0.48, 320, W / 2, H * 0.48, 1280);
+    vg.addColorStop(0, 'rgba(0,0,0,0)');
+    vg.addColorStop(1, 'rgba(22,18,34,0.28)');
+    c.fillStyle = vg; c.fillRect(0, 0, W, H);
+  }
+  // Whiteout transition flash (vid2 cloud/wall reveal!)
+  if (spec.whiteout && u > 0.72) {
+    const a = clamp((u - 0.72) / 0.28);
+    c.fillStyle = `rgba(255,255,255,${a.toFixed(3)})`;
+    c.fillRect(0, 0, W, H);
+  }
 
   c.restore();
 }
