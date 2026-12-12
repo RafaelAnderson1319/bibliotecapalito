@@ -29,3 +29,10 @@ Pasta das capas (`1080×1920`, `9:16`): `output/youtube/`
 - **Título:** Gastou R$ 350 mil na festa e deu calote no fotógrafo! 📸💥
 - **Legenda breve:** Rasgou o contrato dizendo que o primo tirou tudo no iPhone... até o iPhone cair na piscina e as 1.200 fotos chegarem no grupo da família. Quem tinha razão? 👇
 - **Hashtags:** `#shorts #casamento #fotografia #karma #reviravolta #calote #justica #historiascurtas #fortaleza #viral`
+
+---
+
+## Vídeo 15 — As Últimas 20 Palavras (`capa_youtube_15_ultimas_20_palavras.png`)
+- **Título:** Ele guardou suas últimas 20 palavras por 10 anos... 🥺⏳
+- **Legenda breve:** Nessa cidade todo mundo nasce com limite de palavras no peito. O avô passou 10 anos em silêncio com apenas 20 restantes — e falou TODAS no dia certo. Você percebeu que a frase dele tem exatamente 20 palavras? 👇
+- **Hashtags:** `#shorts #historiaemocionante #animacao #avo #emocionante #reflexao #historiascurtas #reviravolta #palavras #viral`

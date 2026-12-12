@@ -25,3 +25,9 @@ Pasta das capas (`1080×1440`, `3:4`): `output/tiktok/`
 ## Vídeo 14 — As 1.200 Fotos do Casamento (`capa_tiktok_14_fotos_casamento.png`)
 - **Legenda breve:** Festa de R$ 350 mil, mas na hora de pagar o fotógrafo rasgou o contrato 📸💀 Cláusula 4 entrou em ação no grupo da família inteira! Merecido ou exagero? 👇
 - **Hashtags:** `#fyp #foryou #viral #casamento #fotografo #karma #reviravolta #fofoca #historias #animacao #fy`
+
+---
+
+## Vídeo 15 — As Últimas 20 Palavras (`capa_tiktok_15_ultimas_20_palavras.png`)
+- **Legenda breve:** O avô passou 10 anos calado com só 20 palavras no peito... e gastou TODAS no aniversário de 18 anos do neto 🥺⏳ Conta aí: a frase dele tem literalmente 20 palavras! 👇
+- **Hashtags:** `#fyp #foryou #viral #animacao #historiaemocionante #avo #emocionante #reflexao #historias #fy #brasil`

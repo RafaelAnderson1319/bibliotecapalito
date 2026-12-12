@@ -191,6 +191,17 @@
     "subtitle_style": { "id": "SUB-CHIBI", "inactive_hex": "#FFFFFF", "active_word_hex": "#FDE047", "stroke_hex": "#1E2030", "position_y_pct": 75 },
     "narration_style": "first_person_surreal_urban_fable_nesta_cidade_155_to_175_wpm_dramatic_pause_before_twist"
   },
+  "permanent_production_rules": {
+    "max_duration_sec": 59.8,
+    "auto_generate_covers_on_render": true,
+    "auto_covers_module": "render/auto_covers.cjs",
+    "cover_outputs": {
+      "youtube_shorts": { "dir": "output/youtube", "resolution": [1080, 1920], "aspect": "9:16", "pattern": "capa_youtube_<slug>.png" },
+      "tiktok": { "dir": "output/tiktok", "resolution": [1080, 1440], "aspect": "3:4", "pattern": "capa_tiktok_<slug>.png" }
+    },
+    "include_short_captions_and_viral_hashtags": true,
+    "rules_doc": "PRODUCTION_RULES.md"
+  },
   "formula_4_pillars": [
     "1. Uma história absurda",
     "2. Ano. Lugar. Hora",

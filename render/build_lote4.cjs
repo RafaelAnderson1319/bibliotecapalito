@@ -5,6 +5,7 @@ const path = require('path');
 const { spawn, execFileSync } = require('child_process');
 const { MsEdgeTTS, OUTPUT_FORMAT, ProsodyOptions } = require('msedge-tts');
 const puppeteer = require('puppeteer-core');
+const { generateAutoCovers } = require('./auto_covers.cjs');
 
 const FFMPEG = 'ffmpeg';
 const PROJECTS = require('./projects_4_videos_lote4.cjs');
@@ -383,6 +384,8 @@ function startStaticServer() {
 
       const sizeMB = (fs.statSync(outMp4).size / (1024 * 1024)).toFixed(2);
       console.log(`  DONE ${proj.id}.mp4 (${sizeMB} MB) | verify: ${verifyJpg}`);
+      // REGRA PERMANENTE: gerar automaticamente capas YouTube (9:16) e TikTok (3:4) ao concluir qualquer vídeo!
+      await generateAutoCovers(page, proj, OUT_DIR);
     }
     console.log('\nALL REQUESTED LOTE-4 VIDEOS RENDERED SUCCESSFULLY!');
   } finally {

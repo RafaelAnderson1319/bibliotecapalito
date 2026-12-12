@@ -1148,6 +1148,139 @@ function drawFlashbackBg(c, t) {
   }
 }
 
+// --- CHIBI STORYBOOK BACKGROUNDS ("NESTA CIDADE..." PASTEL PALETTE!) ---
+function drawChibiStreet(c, t) {
+  const C_INK = '#2C3144';
+  // Soft pastel blue sky
+  c.fillStyle = '#B8E0F2'; c.fillRect(0, 0, W, 1260);
+  // Fluffy white cloud
+  c.fillStyle = 'rgba(255,255,255,0.92)';
+  c.beginPath(); c.arc(760, 210, 56, 0, Math.PI * 2); c.arc(825, 200, 72, 0, Math.PI * 2); c.arc(888, 214, 48, 0, Math.PI * 2); c.fill();
+  // Pastel European-style townhouses matching vid1!
+  const houses = [
+    { x: -30,  w: 360, y: 310, col: '#EFE1C6', roof: '#C25E44', door: '#635985' },
+    { x: 330,  w: 420, y: 250, col: '#B6DCEB', roof: '#B8543C', door: '#6F5899' },
+    { x: 750,  w: 360, y: 320, col: '#F2E5A8', roof: '#C96A4B', door: '#5C6F8C' }
+  ];
+  for (const h of houses) {
+    c.fillStyle = h.col; c.strokeStyle = C_INK; c.lineWidth = 6;
+    c.fillRect(h.x, h.y, h.w, 1260 - h.y); c.strokeRect(h.x, h.y, h.w, 1260 - h.y);
+    // Terracotta roof band
+    c.fillStyle = h.roof;
+    c.beginPath(); c.moveTo(h.x - 14, h.y); c.lineTo(h.x + 26, h.y - 76); c.lineTo(h.x + h.w - 26, h.y - 76); c.lineTo(h.x + h.w + 14, h.y); c.closePath();
+    c.fill(); c.stroke();
+    // Framed slate windows
+    for (const wy of [h.y + 85, h.y + 390]) {
+      for (const wx of [h.x + 54, h.x + h.w - 164]) {
+        c.fillStyle = '#F8FAFC'; c.fillRect(wx - 10, wy - 10, 126, 152); c.strokeRect(wx - 10, wy - 10, 126, 152);
+        c.fillStyle = '#536073'; c.fillRect(wx, wy, 106, 132); c.strokeRect(wx, wy, 106, 132);
+      }
+    }
+    // Cozy wooden door
+    c.fillStyle = h.door;
+    c.fillRect(h.x + h.w / 2 - 64, 965, 128, 295); c.strokeRect(h.x + h.w / 2 - 64, 965, 128, 295);
+    c.fillStyle = '#FACC15'; c.beginPath(); c.arc(h.x + h.w / 2 + 40, 1115, 10, 0, Math.PI * 2); c.fill();
+  }
+  // Warm cream sidewalk
+  c.fillStyle = '#E6DEC8'; c.fillRect(0, 1260, W, 280);
+  c.strokeStyle = C_INK; c.lineWidth = 6;
+  c.beginPath(); c.moveTo(0, 1260); c.lineTo(W, 1260); c.stroke();
+  // Lilac-gray asphalt street with white dashes
+  c.fillStyle = '#858096'; c.fillRect(0, 1540, W, 380);
+  c.beginPath(); c.moveTo(0, 1540); c.lineTo(W, 1540); c.stroke();
+  c.fillStyle = '#F8FAFC';
+  for (let x = 30; x < W; x += 210) c.fillRect(x, 1705, 105, 16);
+}
+
+function drawChibiBakery(c, t) {
+  const C_INK = '#2C3144';
+  // Warm cream bakery wall
+  c.fillStyle = '#F3E5C8'; c.fillRect(0, 0, W, 1280);
+  // Terracotta PADARIA signboard (vid1 00:03.7!)
+  c.fillStyle = '#B84A39'; c.strokeStyle = C_INK; c.lineWidth = 7;
+  c.beginPath(); c.roundRect(275, 145, 530, 112, 16); c.fill(); c.stroke();
+  c.fillStyle = '#FEF3C7'; c.font = '900 58px "Segoe UI", Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText('PADARIA', W / 2, 203);
+  // Wooden bread shelf with golden loaves!
+  c.fillStyle = '#A67144'; c.fillRect(40, 445, 1000, 34); c.strokeRect(40, 445, 1000, 34);
+  for (let i = 0; i < 6; i++) {
+    const bx = 135 + i * 162;
+    c.fillStyle = '#D9944A'; c.beginPath(); c.ellipse(bx, 412, 66, 38, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.strokeStyle = '#92400E'; c.lineWidth = 4;
+    c.beginPath(); c.moveTo(bx - 22, 392); c.lineTo(bx - 8, 424); c.moveTo(bx + 12, 392); c.lineTo(bx + 24, 424); c.stroke();
+    c.strokeStyle = C_INK; c.lineWidth = 6;
+  }
+  // Wood plank floor
+  c.fillStyle = '#C9A57C'; c.fillRect(0, 1280, W, 640);
+  c.beginPath(); c.moveTo(0, 1280); c.lineTo(W, 1280); c.stroke();
+  // Bakery counter on foreground-bottom
+  c.fillStyle = '#B07B4F'; c.fillRect(0, 1465, W, 455); c.strokeRect(-10, 1465, W + 20, 465);
+  c.fillStyle = '#E6D3B3'; c.fillRect(0, 1465, W, 46); c.strokeRect(-10, 1465, W + 20, 46);
+}
+
+function drawChibiClassroom(c, t) {
+  const C_INK = '#2C3144';
+  // Soft pastel mint wall (vid1_full_0.png!)
+  c.fillStyle = '#CBE3C6'; c.fillRect(0, 0, W, 1340);
+  // Classic green chalkboard with wooden frame
+  c.fillStyle = '#9C6639'; c.strokeStyle = C_INK; c.lineWidth = 7;
+  c.beginPath(); c.roundRect(105, 240, 870, 470, 14); c.fill(); c.stroke();
+  c.fillStyle = '#24523A'; c.fillRect(136, 270, 808, 410); c.strokeRect(136, 270, 808, 410);
+  // Chalk writing on board
+  c.fillStyle = 'rgba(255,255,255,0.88)'; c.font = '700 66px "Segoe UI", Arial, sans-serif'; c.textAlign = 'left';
+  c.fillText('2 + 2 = 4', 195, 385);
+  c.strokeStyle = 'rgba(255,255,255,0.72)'; c.lineWidth = 8; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(195, 475); c.lineTo(745, 468); c.moveTo(195, 545); c.lineTo(620, 542); c.stroke();
+  // Chalk eraser
+  c.fillStyle = '#F8FAFC'; c.strokeStyle = C_INK; c.lineWidth = 5;
+  c.fillRect(620, 678, 105, 30); c.strokeRect(620, 678, 105, 30);
+  // Warm wood floor with perspective planks
+  c.fillStyle = '#C9A57C'; c.fillRect(0, 1340, W, 580);
+  c.strokeStyle = 'rgba(44,49,68,0.14)'; c.lineWidth = 4;
+  for (let i = -2; i <= 8; i++) {
+    c.beginPath(); c.moveTo(i * 180, 1340); c.lineTo(i * 225 - 120, 1920); c.stroke();
+  }
+  c.strokeStyle = C_INK; c.lineWidth = 6;
+  c.beginPath(); c.moveTo(0, 1340); c.lineTo(W, 1340); c.stroke();
+}
+
+function drawChibiKitchenWarm(c, t, opts = {}) {
+  const { cake = true, dark = false } = opts;
+  const C_INK = '#2C3144';
+  // Cozy warm cream/golden-hour kitchen wall
+  const g = c.createLinearGradient(0, 0, 0, 1320);
+  g.addColorStop(0, dark ? '#2A2540' : '#FCE8C5');
+  g.addColorStop(1, dark ? '#3D3254' : '#F3D2A2');
+  c.fillStyle = g; c.fillRect(0, 0, W, 1320);
+  // Kitchen window with warm sunset or starry evening sky
+  c.fillStyle = dark ? '#1E293B' : '#FDBA74'; c.strokeStyle = C_INK; c.lineWidth = 7;
+  c.beginPath(); c.roundRect(140, 230, 320, 340, 16); c.fill(); c.stroke();
+  c.beginPath(); c.moveTo(300, 230); c.lineTo(300, 570); c.moveTo(140, 400); c.lineTo(460, 400); c.stroke();
+  // Cute wall shelf on right with jars
+  c.fillStyle = '#8C5A32'; c.fillRect(620, 410, 330, 28); c.strokeRect(620, 410, 330, 28);
+  for (const [jx, col] of [[660, '#EF4444'], [755, '#38BDF8'], [850, '#4ADE80']]) {
+    c.fillStyle = col; c.beginPath(); c.roundRect(jx, 330, 62, 80, 12); c.fill(); c.stroke();
+  }
+  // Warm wood floor
+  c.fillStyle = dark ? '#47362A' : '#B58458'; c.fillRect(0, 1320, W, 600);
+  c.beginPath(); c.moveTo(0, 1320); c.lineTo(W, 1320); c.stroke();
+  // Foreground wooden kitchen table + birthday cake!
+  c.fillStyle = '#8C5A32'; c.beginPath(); c.roundRect(70, 1455, 940, 125, 22); c.fill(); c.stroke();
+  if (cake) {
+    // Cozy birthday cake with glowing '18' candle in center of table!
+    c.fillStyle = '#F8FAFC'; c.beginPath(); c.ellipse(W / 2, 1468, 122, 24, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = '#FDE68A'; c.beginPath(); c.roundRect(W / 2 - 86, 1378, 172, 84, 18); c.fill(); c.stroke();
+    c.fillStyle = '#F472B6'; c.beginPath(); c.roundRect(W / 2 - 90, 1370, 180, 32, 16); c.fill(); c.stroke();
+    // Candle + flickering flame
+    c.fillStyle = '#38BDF8'; c.fillRect(W / 2 - 9, 1322, 18, 48); c.strokeRect(W / 2 - 9, 1322, 18, 48);
+    const fl = 1 + Math.sin(t * 16) * 0.14;
+    c.save(); c.translate(W / 2, 1304); c.scale(fl, fl);
+    c.fillStyle = '#FACC15'; c.beginPath(); c.ellipse(0, 0, 12, 20, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#FFF'; c.beginPath(); c.ellipse(0, 4, 5, 10, 0, 0, Math.PI * 2); c.fill();
+    c.restore();
+  }
+}
+
 // --- 2D CHIBI-REDONDO CHARACTER RIG ("OLHO AZUL" / "NESTA CIDADE" — CHAR-CHIBI-2D) ---
 function drawChibiChar(c, opts) {
   const {
@@ -1165,6 +1298,8 @@ function drawChibiChar(c, opts) {
     lookX = 0,               // -1..1 horizontal eye gaze
     lookY = 0,               // -1..1 vertical eye gaze
     coinsInPocket = false,
+    chestCounter = null,     // e.g. '9.840' or { from: 20, to: 0 } animated across scene!
+    sceneU = 0,
     badge = null,
     badgeColor = '#FDE047',
     talking = false
@@ -1325,8 +1460,26 @@ function drawChibiChar(c, opts) {
   c.restore();
   c.beginPath(); c.roundRect(-torsoW / 2, torsoY, torsoW, torsoH, [44, 44, 10, 10]); c.stroke();
 
-  // Signature Front Center Pocket (with optional peeking R$ 1 coins like vid1_full_1.png!)
-  if (o.pocket) {
+  // Signature Front Center Pocket (with optional peeking R$ 1 coins or glowing word-counter!)
+  if (chestCounter !== null && chestCounter !== undefined) {
+    let valStr = String(chestCounter);
+    let numVal = Number(String(chestCounter).replace(/\./g, ''));
+    if (typeof chestCounter === 'object') {
+      const cur = Math.round(lerp(chestCounter.from, chestCounter.to, clamp(sceneU)));
+      numVal = cur;
+      valStr = cur.toLocaleString('pt-BR');
+    }
+    const isZero = numVal === 0;
+    const isLow = numVal > 0 && numVal <= 50;
+    const ledCol = isZero ? '#FDE047' : (isLow ? (Math.sin(t * 10) > 0 ? '#EF4444' : '#FCA5A5') : '#4ADE80');
+    c.fillStyle = '#141824'; c.strokeStyle = isZero ? '#FACC15' : C_INK; c.lineWidth = 5;
+    c.beginPath(); c.roundRect(-58, torsoY + 52, 116, 54, 14); c.fill(); c.stroke();
+    c.save();
+    if (flipX) c.scale(-1, 1);
+    c.fillStyle = ledCol; c.font = '900 32px "Consolas", monospace'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(valStr, 0, torsoY + 80, 102);
+    c.restore();
+  } else if (o.pocket) {
     if (coinsInPocket) {
       for (const [cx, cy] of [[-14, torsoY + 94], [4, torsoY + 90], [18, torsoY + 94]]) {
         c.fillStyle = '#FACC15'; c.strokeStyle = C_INK; c.lineWidth = 4;
@@ -1519,12 +1672,13 @@ function drawChibiChar(c, opts) {
   if (expr === 'happy' || expr === 'happy_blink' || expr === 'stars' || (talking && talkPhase === 1 && !['sad', 'angry'].includes(expr))) {
     // Detailed D-smile: burgundy cavity + white upper teeth + pink tongue!
     c.save();
-    c.beginPath(); c.moveTo(-28, 34); c.lineTo(28, 34); c.arc(0, 34, 28, 0, Math.PI); c.closePath();
+    c.beginPath(); c.moveTo(-26, 35); c.lineTo(26, 35); c.arc(0, 35, 26, 0, Math.PI); c.closePath();
     c.fillStyle = '#6B1D2A'; c.fill();
     c.save(); c.clip();
-    c.fillStyle = '#FFFFFF'; c.fillRect(-30, 34, 60, 11);
-    c.fillStyle = '#E56B7F'; c.beginPath(); c.ellipse(0, 62, 20, 13, 0, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#FFFFFF'; c.fillRect(-28, 35, 56, 10);
+    c.fillStyle = '#E56B7F'; c.beginPath(); c.ellipse(0, 60, 18, 11, 0, 0, Math.PI * 2); c.fill();
     c.restore();
+    c.beginPath(); c.moveTo(-26, 35); c.lineTo(26, 35); c.arc(0, 35, 26, 0, Math.PI); c.closePath();
     c.stroke();
     c.restore();
   } else if (expr === 'shock') {
@@ -1554,12 +1708,15 @@ function drawChibiChar(c, opts) {
 
   // Optional forehead HUD badge
   if (badge) {
+    c.save();
+    if (flipX) c.scale(-1, 1);
     c.font = '900 30px "Segoe UI", Arial, sans-serif';
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
     c.strokeStyle = '#1E2030'; c.lineWidth = 10;
     c.strokeText(badge, 0, -headRy - 48);
     c.fillStyle = badgeColor;
     c.fillText(badge, 0, -headRy - 48);
+    c.restore();
   }
 
   c.restore(); // end head
@@ -2295,6 +2452,10 @@ function renderSceneSpec(c, spec, u, t) {
   else if (bg === 'airplane_cabin') drawAirplaneCabin(c, t, { ...(spec.bgOpts || {}), hideSign: !!spec.heroTitle });
   else if (bg === 'gym') drawGym(c, t, { ...(spec.bgOpts || {}), hideSign: !!spec.heroTitle });
   else if (bg === 'beach_wedding') drawBeachWedding(c, t, { ...(spec.bgOpts || {}), hideSign: !!spec.heroTitle });
+  else if (bg === 'chibi_street') drawChibiStreet(c, t);
+  else if (bg === 'chibi_bakery') drawChibiBakery(c, t);
+  else if (bg === 'chibi_classroom') drawChibiClassroom(c, t);
+  else if (bg === 'chibi_kitchen') drawChibiKitchenWarm(c, t, spec.bgOpts || {});
   else if (bg === 'flashback') drawFlashbackBg(c, t);
   else if (bg.startsWith('sunburst:')) {
     const [, theme, flt] = bg.split(':');
@@ -2317,7 +2478,7 @@ function renderSceneSpec(c, spec, u, t) {
       const cx = ch.fromX !== undefined ? lerp(ch.fromX, ch.toX, crvSCurve(u)) : (ch.x ?? W / 2);
       const cy = ch.fromY !== undefined ? lerp(ch.fromY, ch.toY, crvSCurve(u)) : (ch.y ?? 1420);
       const st = ch.style || activeStyle;
-      if (st === 'chibi_round') drawChibiChar(c, { ...ch, x: cx, y: cy, t });
+      if (st === 'chibi_round') drawChibiChar(c, { ...ch, x: cx, y: cy, t, sceneU: u });
       else drawBlockyChar(c, { ...ch, x: cx, y: cy, t });
     }
   }
