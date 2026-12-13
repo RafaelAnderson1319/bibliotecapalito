@@ -36,3 +36,10 @@ Pasta das capas (`1080×1920`, `9:16`): `output/youtube/`
 - **Título:** Ele guardou suas últimas 20 palavras por 10 anos... 🥺⏳
 - **Legenda breve:** Nessa cidade todo mundo nasce com limite de palavras no peito. O avô passou 10 anos em silêncio com apenas 20 restantes — e falou TODAS no dia certo. Você percebeu que a frase dele tem exatamente 20 palavras? 👇
 - **Hashtags:** `#shorts #historiaemocionante #animacao #avo #emocionante #reflexao #historiascurtas #reviravolta #palavras #viral`
+
+---
+
+## Temp. 1 • Ep. 01 — Zeca, o ET na CLT: O Boleto (`capa_youtube_16_zeca_ep01_boleto.png`)
+- **Título:** Um ET virou CLT e achou que o BOLETO era bomba! 🛸😂 (Ep. 01)
+- **Legenda breve:** A nave quebrou no Brasil, então Zeca botou um boné e virou CLT... até tentar desarmar um boleto num balde de água! **VOCÊ ESCOLHE O EP. 02:** comenta **A** (Fita Isolante) ou **B** (Grupo da Família)! 👇
+- **Hashtags:** `#shorts #animacao #clt #boleto #humor #comedia #et #serie #brasil #viral`

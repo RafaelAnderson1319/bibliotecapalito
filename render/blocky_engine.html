@@ -1281,6 +1281,234 @@ function drawChibiKitchenWarm(c, t, opts = {}) {
   }
 }
 
+// --- ZECA, O ET NA CLT: BACKGROUNDS & PROPS (UFO CRASH, MERCADINHO, BOLETO, PROGRESSO NAVE) ---
+function drawChibiCrashSite(c, t) {
+  const C_INK = '#2C3144';
+  // Starry Brazilian backyard night sky
+  const sky = c.createLinearGradient(0, 0, 0, 1260);
+  sky.addColorStop(0, '#0F172A'); sky.addColorStop(0.6, '#1E3A5F'); sky.addColorStop(1, '#2563EB');
+  c.fillStyle = sky; c.fillRect(0, 0, W, 1260);
+  // Twinkling stars + crescent moon
+  for (let i = 0; i < 28; i++) {
+    c.fillStyle = 'rgba(254,240,138,0.85)';
+    const sx = hash(i * 13) * W, sy = hash(i * 7) * 620;
+    const r = 3 + (Math.sin(t * 5 + i) > 0 ? 2.5 : 0);
+    c.beginPath(); c.arc(sx, sy, r, 0, Math.PI * 2); c.fill();
+  }
+  c.fillStyle = '#FEF08A'; c.beginPath(); c.arc(880, 210, 56, 0, Math.PI * 2); c.fill();
+  c.fillStyle = '#142240'; c.beginPath(); c.arc(902, 198, 50, 0, Math.PI * 2); c.fill();
+
+  // Backyard wooden fence across horizon
+  c.fillStyle = '#8C5A32'; c.strokeStyle = C_INK; c.lineWidth = 6;
+  for (let fx = 0; fx < W; fx += 96) {
+    c.beginPath(); c.roundRect(fx, 1020, 86, 250, [14, 14, 0, 0]); c.fill(); c.stroke();
+  }
+  // Green backyard lawn
+  c.fillStyle = '#228B4E'; c.fillRect(0, 1240, W, 680);
+  c.beginPath(); c.moveTo(0, 1240); c.lineTo(W, 1240); c.stroke();
+
+  // Crashed Smoking UFO Saucer tilted in the grass on the right!
+  c.save(); c.translate(700, 1185); c.rotate(-0.24);
+  // Rising cartoon smoke puffs
+  for (let s = 0; s < 4; s++) {
+    const sy = -150 - ((t * 95 + s * 68) % 260);
+    const sx = -20 + Math.sin(t * 3 + s) * 26;
+    const sr = 26 + ((t * 25 + s * 14) % 28);
+    c.fillStyle = 'rgba(226,232,240,0.68)';
+    c.beginPath(); c.arc(sx, sy, sr, 0, Math.PI * 2); c.fill();
+  }
+  // Glass dome with crack
+  c.fillStyle = '#7DD3FC'; c.strokeStyle = C_INK; c.lineWidth = 7;
+  c.beginPath(); c.arc(0, -34, 108, Math.PI, 0); c.closePath(); c.fill(); c.stroke();
+  c.beginPath(); c.moveTo(-22, -135); c.lineTo(6, -92); c.lineTo(-12, -55); c.stroke();
+  // Metallic saucer hull
+  c.fillStyle = '#CBD5E1';
+  c.beginPath(); c.ellipse(0, -14, 215, 58, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+  // Blinking green/red alien lights on hull
+  for (let i = -2; i <= 2; i++) {
+    c.fillStyle = (Math.floor(t * 6 + i) % 2 === 0) ? '#4ADE80' : '#EF4444';
+    c.beginPath(); c.arc(i * 68, -14, 14, 0, Math.PI * 2); c.fill(); c.stroke();
+  }
+  c.restore();
+}
+
+function drawChibiMinimarket(c, t) {
+  const C_INK = '#2C3144';
+  // Warm Brazilian neighborhood grocery interior
+  c.fillStyle = '#FEF3C7'; c.fillRect(0, 0, W, 1280);
+  // Top sign MERCADINHO DA CIDA
+  c.fillStyle = '#DC2626'; c.strokeStyle = C_INK; c.lineWidth = 7;
+  c.beginPath(); c.roundRect(145, 130, 790, 118, 22); c.fill(); c.stroke();
+  c.fillStyle = '#FEF08A'; c.font = '900 50px "Segoe UI", Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText('MERCADINHO DA CIDA', W / 2, 190, 740);
+
+  // Stocked grocery shelves on left & right!
+  const drawShelf = (sx, sw) => {
+    c.fillStyle = '#E2E8F0'; c.strokeStyle = C_INK; c.lineWidth = 6;
+    c.fillRect(sx, 360, sw, 820); c.strokeRect(sx, 360, sw, 820);
+    const cols = ['#EF4444', '#3B82F6', '#FACC15', '#22C55E', '#F97316', '#A855F7'];
+    for (let row = 0; row < 4; row++) {
+      const ry = 530 + row * 185;
+      c.fillStyle = '#94A3B8'; c.fillRect(sx, ry, sw, 20); c.strokeRect(sx, ry, sw, 20);
+      for (let item = 0; item < 4; item++) {
+        c.fillStyle = cols[(row * 3 + item) % cols.length];
+        c.beginPath(); c.roundRect(sx + 18 + item * 82, ry - 92, 66, 92, 10); c.fill(); c.stroke();
+      }
+    }
+  };
+  drawShelf(40, 360);
+  drawShelf(680, 360);
+
+  // Hanging yellow promotional price tags!
+  for (const [px, lbl, pr] of [[540, 'CAFÉ', 'R$ 18'], [220, 'ARROZ', 'R$ 22']]) {
+    c.fillStyle = '#FACC15'; c.strokeStyle = C_INK; c.lineWidth = 6;
+    c.beginPath(); c.roundRect(px - 88, 300, 176, 102, 16); c.fill(); c.stroke();
+    c.fillStyle = C_INK; c.font = '900 28px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(lbl, px, 332);
+    c.fillStyle = '#DC2626'; c.font = '900 40px Arial'; c.fillText(pr, px, 374);
+  }
+
+  // Tile floor + grocery checkout counter
+  c.fillStyle = '#D6D3D1'; c.fillRect(0, 1280, W, 640);
+  c.beginPath(); c.moveTo(0, 1280); c.lineTo(W, 1280); c.stroke();
+  c.fillStyle = '#2563EB'; c.fillRect(0, 1465, W, 455); c.strokeRect(-10, 1465, W + 20, 465);
+  c.fillStyle = '#E2E8F0'; c.fillRect(0, 1465, W, 48); c.strokeRect(-10, 1465, W + 20, 48);
+  // Cash register box on right side of counter
+  c.fillStyle = '#334155'; c.beginPath(); c.roundRect(790, 1345, 220, 120, 14); c.fill(); c.stroke();
+  c.fillStyle = '#4ADE80'; c.font = '900 32px monospace'; c.textAlign = 'center'; c.fillText('R$ 0,00', 900, 1405);
+}
+
+function drawBoletoProp(c, u, t, mode = 'bomb') {
+  const C_INK = '#2C3144';
+  const sc = crvOvershoot(clamp(u * 2.5));
+  c.save(); c.translate(W / 2, 740); c.scale(sc, sc);
+  if (mode === 'wet') {
+    // Blue bucket of water with boleto dunked inside + cartoon splash!
+    c.save(); c.translate(0, -70); c.rotate(-0.14);
+    c.fillStyle = '#FFFFFF'; c.strokeStyle = C_INK; c.lineWidth = 8;
+    c.beginPath(); c.roundRect(-175, -135, 350, 220, 16); c.fill(); c.stroke();
+    c.fillStyle = '#DC2626'; c.font = '900 38px Arial'; c.textAlign = 'center'; c.fillText('BOLETO', 0, -76);
+    c.fillStyle = '#111827';
+    for (let b = 0; b < 15; b++) c.fillRect(-135 + b * 18, -32, b % 3 === 0 ? 11 : 5, 68);
+    c.restore();
+    // Water splashes!
+    c.fillStyle = '#7DD3FC'; c.strokeStyle = '#0284C7'; c.lineWidth = 6;
+    for (const [sx, sy, sr] of [[-210, -25, 32], [-150, -70, 22], [160, -68, 24], [215, -20, 34]]) {
+      c.beginPath(); c.arc(sx, sy - Math.abs(Math.sin(t * 9 + sx)) * 28, sr, 0, Math.PI * 2); c.fill(); c.stroke();
+    }
+    // Blue plastic bucket
+    c.fillStyle = '#0284C7'; c.strokeStyle = C_INK; c.lineWidth = 9;
+    c.beginPath(); c.moveTo(-210, 0); c.lineTo(210, 0); c.lineTo(170, 225); c.lineTo(-170, 225); c.closePath(); c.fill(); c.stroke();
+    c.fillStyle = '#38BDF8'; c.beginPath(); c.ellipse(0, 0, 210, 34, 0, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = '#FACC15'; c.beginPath(); c.roundRect(-195, 72, 390, 74, 16); c.fill(); c.stroke();
+    c.fillStyle = C_INK; c.font = '900 38px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('BOMBA DESARMADA?!', 0, 110, 360);
+  } else {
+    // Giant Brazilian BOLETO BANCÁRIO treated like a ticking bomb!
+    const bw = 760, bh = 420;
+    c.fillStyle = '#FFFFFF'; c.strokeStyle = C_INK; c.lineWidth = 10;
+    c.beginPath(); c.roundRect(-bw / 2, -bh / 2, bw, bh, 22); c.fill(); c.stroke();
+    c.fillStyle = '#DC2626';
+    c.beginPath(); c.roundRect(-bw / 2, -bh / 2, bw, 92, [22, 22, 0, 0]); c.fill(); c.stroke();
+    c.fillStyle = '#FFFFFF'; c.font = '900 44px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('BOLETO BANCÁRIO • ALERTA!', 0, -bh / 2 + 48, bw - 60);
+    // Flashing VENCE HOJE 00:00 pill
+    const blink = Math.floor(t * 6) % 2 === 0;
+    c.fillStyle = blink ? '#FEF08A' : '#FCA5A5'; c.strokeStyle = '#DC2626'; c.lineWidth = 6;
+    c.beginPath(); c.roundRect(-270, -82, 540, 82, 16); c.fill(); c.stroke();
+    c.fillStyle = '#991B1B'; c.font = '900 46px "Consolas", monospace';
+    c.fillText('VENCE HOJE • 00:00', 0, -40, 500);
+    // Giant barcode bars
+    c.fillStyle = '#111827';
+    for (let b = 0; b < 30; b++) {
+      const w = (b % 4 === 0) ? 13 : (b % 2 === 0 ? 8 : 4);
+      c.fillRect(-310 + b * 21, 32, w, 128);
+    }
+    drawSparkle(c, -355, -185, 24, t, '#EF4444');
+    drawSparkle(c, 355, 175, 24, t + 0.8, '#FACC15');
+  }
+  c.restore();
+}
+
+function drawShipProgressProp(c, u, t, parts = 1, total = 10, item = 'PARAFUSO ESPACIAL') {
+  const C_INK = '#2C3144';
+  const sc = crvOvershoot(clamp(u * 2.4));
+  c.save(); c.translate(W / 2, 740); c.scale(sc, sc);
+  const bw = 780, bh = 390;
+  c.fillStyle = '#0F172A'; c.strokeStyle = '#4ADE80'; c.lineWidth = 11;
+  c.beginPath(); c.roundRect(-bw / 2, -bh / 2, bw, bh, 28); c.fill(); c.stroke();
+  c.fillStyle = '#4ADE80'; c.font = '900 38px "Consolas", monospace'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText('CONSERTO DA NAVE • TEMP. 1', 0, -135, bw - 60);
+  c.fillStyle = '#FFFFFF'; c.font = '900 54px Arial';
+  c.fillText(`+1 ${item}`, 0, -48, bw - 60);
+  // Progress bar
+  c.fillStyle = '#1E293B'; c.strokeStyle = '#334155'; c.lineWidth = 6;
+  c.beginPath(); c.roundRect(-310, 22, 620, 68, 34); c.fill(); c.stroke();
+  const fillW = Math.max(72, (parts / total) * 620 * crvSCurve(clamp(u * 1.6)));
+  c.fillStyle = '#4ADE80';
+  c.beginPath(); c.roundRect(-310, 22, fillW, 68, 34); c.fill();
+  c.fillStyle = '#FDE047'; c.font = '900 44px "Consolas", monospace';
+  c.fillText(`PEÇAS: ${parts} / ${total}`, 0, 140);
+  drawSparkle(c, -345, -165, 26, t, '#4ADE80');
+  drawSparkle(c, 345, 155, 24, t + 1, '#FDE047');
+  c.restore();
+}
+
+function drawEpTag(c, label) {
+  c.save();
+  c.font = '900 32px "Segoe UI", Arial, sans-serif';
+  const tw = Math.ceil(c.measureText(label).width) + 56;
+  c.fillStyle = '#0F172A'; c.strokeStyle = '#4ADE80'; c.lineWidth = 6;
+  c.beginPath(); c.roundRect(W - tw - 40, 70, tw, 64, 16); c.fill(); c.stroke();
+  c.fillStyle = '#4ADE80'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText(label, W - tw / 2 - 40, 103);
+  c.restore();
+}
+
+function drawChoiceCards(c, cfg, u, t) {
+  const C_INK = '#2C3144';
+  const sc = crvOvershoot(clamp(u * 2.6));
+  c.save();
+  // Header banner: VOCÊ ESCOLHE O EP. 02!
+  c.save(); c.translate(W / 2, 315); c.scale(sc, sc);
+  c.fillStyle = '#0F172A'; c.strokeStyle = '#FACC15'; c.lineWidth = 9;
+  c.beginPath(); c.roundRect(-390, -56, 780, 112, 24); c.fill(); c.stroke();
+  c.fillStyle = '#FDE047'; c.font = '900 46px "Segoe UI", Arial, sans-serif';
+  c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText(cfg.title || 'VOCÊ ESCOLHE O PRÓXIMO EP!', 0, 2, 720);
+  c.restore();
+
+  // Option A & Option B vibrant vote cards!
+  const cards = [
+    { key: 'A', label: cfg.a, y: 505, bg: '#2563EB', badge: '#FACC15', fg: '#FFFFFF', delay: 0.06 },
+    { key: 'B', label: cfg.b, y: 695, bg: '#16A34A', badge: '#FDE047', fg: '#FFFFFF', delay: 0.22 }
+  ];
+  for (const cd of cards) {
+    const cu = clamp((u - cd.delay) * 2.8);
+    const csc = crvOvershoot(cu);
+    if (cu <= 0) continue;
+    c.save(); c.translate(W / 2, cd.y); c.scale(csc, csc);
+    c.shadowColor = 'rgba(0,0,0,0.48)'; c.shadowBlur = 16; c.shadowOffsetY = 8;
+    c.fillStyle = cd.bg; c.strokeStyle = '#FFFFFF'; c.lineWidth = 9;
+    c.beginPath(); c.roundRect(-410, -72, 820, 144, 28); c.fill(); c.stroke();
+    c.shadowBlur = 0; c.shadowOffsetY = 0;
+    // Left circle badge A / B
+    c.fillStyle = cd.badge; c.strokeStyle = C_INK; c.lineWidth = 7;
+    c.beginPath(); c.arc(-320, 0, 50, 0, Math.PI * 2); c.fill(); c.stroke();
+    c.fillStyle = C_INK; c.font = '900 62px "Segoe UI", Arial, sans-serif';
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(cd.key, -320, 4);
+    // Option text
+    c.fillStyle = cd.fg; c.font = '900 50px "Segoe UI", Arial, sans-serif';
+    c.textAlign = 'left';
+    c.fillText(cd.label, -245, 3, 620);
+    c.restore();
+  }
+  drawSparkle(c, 110, 430, 24, t, '#FDE047');
+  drawSparkle(c, 965, 765, 24, t + 0.9, '#4ADE80');
+  c.restore();
+}
+
 // --- 2D CHIBI-REDONDO CHARACTER RIG ("OLHO AZUL" / "NESTA CIDADE" — CHAR-CHIBI-2D) ---
 function drawChibiChar(c, opts) {
   const {
@@ -1333,6 +1561,8 @@ function drawChibiChar(c, opts) {
     overalls:       { top: '#DF483B', sleeve: '#DF483B', pants: '#3668B8', shoe: '#7C4A2D', overalls: '#3668B8' },
     teacher:        { top: '#44A8C4', sleeve: '#44A8C4', pants: '#3B4E73', shoe: '#7C4A2D', skirt: '#3B4E73', pocket: true },
     baker:          { top: '#F8FAFC', sleeve: '#F8FAFC', pants: '#475569', shoe: '#334155', apron: '#EFE9DC' },
+    mercadinho:     { top: '#38BDF8', sleeve: '#38BDF8', pants: '#334155', shoe: '#1E293B', apron: '#1D4ED8', nameTag: 'ZECA' },
+    dona_cida:      { top: '#DB2777', sleeve: '#DB2777', pants: '#475569', shoe: '#7C4A2D', apron: '#FEF3C7', skirt: '#831843' },
     princess:       { top: '#F393BD', sleeve: '#F393BD', pants: '#E2E8F0', shoe: '#EC4899', skirt: '#F393BD', pocket: true },
     // Seamless compatibility with existing Blocky outfit IDs!
     suit:           { top: '#5B6B82', sleeve: '#5B6B82', pants: '#334155', shoe: '#2A2633', collar: true, tie: '#DC2626' },
@@ -1444,7 +1674,15 @@ function drawChibiChar(c, opts) {
   if (o.apron) {
     c.fillStyle = o.apron; c.strokeStyle = C_INK; c.lineWidth = 5;
     c.fillRect(-56, torsoY + 38, 112, torsoH - 38); c.strokeRect(-56, torsoY + 38, 112, torsoH - 38);
-    c.beginPath(); c.roundRect(-26, torsoY + 82, 52, 34, 8); c.stroke();
+    if (o.nameTag) {
+      c.fillStyle = '#FACC15'; c.fillRect(-38, torsoY + 52, 76, 28); c.strokeRect(-38, torsoY + 52, 76, 28);
+      c.save(); if (flipX) c.scale(-1, 1);
+      c.fillStyle = C_INK; c.font = '900 18px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillText(o.nameTag, 0, torsoY + 67, 68);
+      c.restore();
+    } else {
+      c.beginPath(); c.roundRect(-26, torsoY + 82, 52, 34, 8); c.stroke();
+    }
   }
   if (o.collar) {
     c.fillStyle = '#FFFFFF'; c.strokeStyle = C_INK; c.lineWidth = 5;
@@ -1579,6 +1817,28 @@ function drawChibiChar(c, opts) {
     c.fillStyle = '#1E293B'; c.strokeStyle = C_INK; c.lineWidth = 6;
     c.beginPath(); c.roundRect(-headRx + 4, -headRy - 24, headRx * 2 - 8, 46, 20); c.fill(); c.stroke();
     c.fillStyle = '#FACC15'; c.beginPath(); c.arc(0, -headRy - 4, 11, 0, Math.PI * 2); c.fill();
+  } else if (hair === 'alien' || hair === 'alien_cap') {
+    // Adorable bobbing alien antennae (poking right out of the Mercadinho cap!)
+    const sway = Math.sin(t * 7) * 8;
+    c.strokeStyle = C_INK; c.lineWidth = 10; c.lineCap = 'round';
+    c.beginPath(); c.moveTo(-28, -headRy + 4); c.quadraticCurveTo(-48 + sway, -headRy - 38, -56 + sway, -headRy - 62); c.stroke();
+    c.beginPath(); c.moveTo(28, -headRy + 4);  c.quadraticCurveTo(48 + sway, -headRy - 38, 56 + sway, -headRy - 62); c.stroke();
+    c.strokeStyle = skin; c.lineWidth = 5;
+    c.beginPath(); c.moveTo(-28, -headRy + 4); c.quadraticCurveTo(-48 + sway, -headRy - 38, -56 + sway, -headRy - 62); c.stroke();
+    c.beginPath(); c.moveTo(28, -headRy + 4);  c.quadraticCurveTo(48 + sway, -headRy - 38, 56 + sway, -headRy - 62); c.stroke();
+    // Glowing antenna bulbs!
+    for (const bx of [-56 + sway, 56 + sway]) {
+      c.fillStyle = '#FDE047'; c.strokeStyle = C_INK; c.lineWidth = 5;
+      c.beginPath(); c.arc(bx, -headRy - 64, 14, 0, Math.PI * 2); c.fill(); c.stroke();
+    }
+    if (hair === 'alien_cap') {
+      // Hilarious "human disguise" blue Mercadinho cap sitting right between the antennae!
+      c.fillStyle = '#1D4ED8'; c.strokeStyle = C_INK; c.lineWidth = 6;
+      c.beginPath(); c.arc(0, -headRy + 26, 76, Math.PI, 0); c.closePath(); c.fill(); c.stroke();
+      c.fillStyle = '#1E40AF';
+      c.beginPath(); c.roundRect(-84, -headRy + 16, 178, 22, 11); c.fill(); c.stroke();
+      c.fillStyle = '#FACC15'; c.beginPath(); c.arc(0, -headRy - 4, 12, 0, Math.PI * 2); c.fill();
+    }
   }
 
   // Rosy coral cheeks
@@ -1706,16 +1966,17 @@ function drawChibiChar(c, opts) {
     c.beginPath(); c.moveTo(78, sy - 14); c.quadraticCurveTo(88, sy + 6, 78, sy + 14); c.quadraticCurveTo(68, sy + 6, 78, sy - 14); c.fill(); c.stroke();
   }
 
-  // Optional forehead HUD badge
+  // Optional forehead HUD badge (lifted cleanly above alien antennae!)
   if (badge) {
+    const by = (hair === 'alien' || hair === 'alien_cap') ? (-headRy - 92) : (-headRy - 48);
     c.save();
     if (flipX) c.scale(-1, 1);
     c.font = '900 30px "Segoe UI", Arial, sans-serif';
     c.textAlign = 'center'; c.textBaseline = 'middle'; c.lineJoin = 'round';
     c.strokeStyle = '#1E2030'; c.lineWidth = 10;
-    c.strokeText(badge, 0, -headRy - 48);
+    c.strokeText(badge, 0, by);
     c.fillStyle = badgeColor;
-    c.fillText(badge, 0, -headRy - 48);
+    c.fillText(badge, 0, by);
     c.restore();
   }
 
@@ -2456,6 +2717,8 @@ function renderSceneSpec(c, spec, u, t) {
   else if (bg === 'chibi_bakery') drawChibiBakery(c, t);
   else if (bg === 'chibi_classroom') drawChibiClassroom(c, t);
   else if (bg === 'chibi_kitchen') drawChibiKitchenWarm(c, t, spec.bgOpts || {});
+  else if (bg === 'chibi_crash_site') drawChibiCrashSite(c, t);
+  else if (bg === 'chibi_minimarket') drawChibiMinimarket(c, t);
   else if (bg === 'flashback') drawFlashbackBg(c, t);
   else if (bg.startsWith('sunburst:')) {
     const [, theme, flt] = bg.split(':');
@@ -2511,6 +2774,10 @@ function renderSceneSpec(c, spec, u, t) {
   if (spec.captainBadgeProp) drawCaptainBadgeProp(c, u, t);
   if (spec.barbellProp) drawBarbellProp(c, u, t, spec.barbellProp.weight, spec.barbellProp.sub);
   if (spec.watermarkPhotoProp) drawWatermarkPhotoProp(c, u, t, spec.watermarkPhotoProp.mode);
+  if (spec.boletoProp) drawBoletoProp(c, u, t, spec.boletoProp.mode);
+  if (spec.shipProgressProp) drawShipProgressProp(c, u, t, spec.shipProgressProp.parts, spec.shipProgressProp.total, spec.shipProgressProp.item);
+  if (spec.choiceCards) drawChoiceCards(c, spec.choiceCards, u, t);
+  if (spec.epTag) drawEpTag(c, spec.epTag);
   if (spec.stamp) drawStamp(c, spec.stamp.text, u, spec.stamp.color || '#DC2626', spec.stamp.y || 760);
   if (spec.bubble) drawSpeechBubble(c, spec.bubble.x, spec.bubble.y, spec.bubble.text);
   if (spec.hearts) {

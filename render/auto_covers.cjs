@@ -121,6 +121,11 @@ async function renderCoverFormat(page, cfg, mode) {
       c.save(); c.translate(W / 2, propY); c.scale(sc, sc); c.translate(-W / 2, -740);
       drawWatermarkPhotoProp(c, 1.0, 0.5, 'unpaid');
       c.restore();
+    } else if (spec.prop === 'boleto_bomb') {
+      const sc = isTT ? 0.62 : 0.78;
+      c.save(); c.translate(W / 2, propY); c.scale(sc, sc); c.translate(-W / 2, -740);
+      drawBoletoProp(c, 1.0, 0.2, 'bomb');
+      c.restore();
     } else if (spec.propBig) {
       // Generic clean impact card for any future video without custom prop!
       const sc = isTT ? 0.80 : 0.96;
@@ -242,21 +247,64 @@ async function generateAutoCovers(page, proj, outDir) {
   const slug = proj.id.replace(/^video_/, '');
   const ytDir = path.join(outDir, 'youtube');
   const ttDir = path.join(outDir, 'tiktok');
+  const igDir = path.join(outDir, 'instagram');
   fs.mkdirSync(ytDir, { recursive: true });
   fs.mkdirSync(ttDir, { recursive: true });
+  fs.mkdirSync(igDir, { recursive: true });
 
   const cfg = { ...(proj.cover || deriveFallbackCover(proj)), charStyle: proj.charStyle || 'blocky' };
 
   const ttData = await renderCoverFormat(page, cfg, 'tiktok');
+  const ttBuf = Buffer.from(ttData.replace(/^data:image\/png;base64,/, ''), 'base64');
   const ttPath = path.join(ttDir, `capa_tiktok_${slug}.png`);
-  fs.writeFileSync(ttPath, Buffer.from(ttData.replace(/^data:image\/png;base64,/, ''), 'base64'));
+  const igPath = path.join(igDir, `capa_instagram_${slug}.png`);
+  fs.writeFileSync(ttPath, ttBuf);
+  fs.writeFileSync(igPath, ttBuf); // Instagram grid uses 3:4 (1080x1440) too!
 
   const ytData = await renderCoverFormat(page, cfg, 'youtube');
   const ytPath = path.join(ytDir, `capa_youtube_${slug}.png`);
   fs.writeFileSync(ytPath, Buffer.from(ytData.replace(/^data:image\/png;base64,/, ''), 'base64'));
 
-  console.log(`  AUTO-COVERS ready -> TikTok (3:4): ${ttPath} | YouTube (9:16): ${ytPath}`);
-  return { ttPath, ytPath };
+  console.log(`  AUTO-COVERS ready -> Instagram (3:4): ${igPath} | TikTok (3:4): ${ttPath} | YouTube (9:16): ${ytPath}`);
+  return { igPath, ttPath, ytPath };
 }
 
-module.exports = { generateAutoCovers, renderCoverFormat };
+async function generateInstagramAvatar(page, outPath, charSpec) {
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  const dataUrl = await page.evaluate((ch) => {
+    const W = 1080, H = 1080;
+    const cv = document.getElementById('stage');
+    const prevW = cv.width, prevH = cv.height;
+    cv.width = W; cv.height = H;
+    const c = cv.getContext('2d');
+    // Vibrant cosmic sunburst background (high contrast in tiny IG avatar circle!)
+    c.fillStyle = '#1D4ED8'; c.fillRect(0, 0, W, H);
+    c.fillStyle = '#2563EB';
+    for (let i = 0; i < 20; i += 2) {
+      const a0 = (i / 20) * Math.PI * 2, a1 = ((i + 1) / 20) * Math.PI * 2;
+      c.beginPath(); c.moveTo(W / 2, H / 2);
+      c.lineTo(W / 2 + Math.cos(a0) * 900, H / 2 + Math.sin(a0) * 900);
+      c.lineTo(W / 2 + Math.cos(a1) * 900, H / 2 + Math.sin(a1) * 900);
+      c.closePath(); c.fill();
+    }
+    // Warm golden glow ring behind Zeca
+    const g = c.createRadialGradient(W / 2, H * 0.52, 60, W / 2, H * 0.52, 460);
+    g.addColorStop(0, 'rgba(250,204,21,0.55)'); g.addColorStop(1, 'rgba(250,204,21,0)');
+    c.fillStyle = g; c.beginPath(); c.arc(W / 2, H * 0.52, 460, 0, Math.PI * 2); c.fill();
+    // Sparkles around circle perimeter
+    drawSparkle(c, 220, 230, 34, 0.2, '#FDE047');
+    drawSparkle(c, 860, 260, 28, 0.8, '#4ADE80');
+    drawSparkle(c, 195, 760, 24, 1.3, '#FFFFFF');
+    drawSparkle(c, 870, 740, 30, 0.5, '#FDE047');
+    // Big crisp close-up of Zeca centered cleanly inside circular IG avatar crop!
+    drawChibiChar(c, { ...ch, x: W / 2, y: 1170, scale: 2.02, t: 0.1 });
+    const url = cv.toDataURL('image/png');
+    cv.width = prevW; cv.height = prevH;
+    return url;
+  }, charSpec);
+  fs.writeFileSync(outPath, Buffer.from(dataUrl.replace(/^data:image\/png;base64,/, ''), 'base64'));
+  console.log(`  INSTAGRAM AVATAR (1080x1080) ready: ${outPath}`);
+  return outPath;
+}
+
+module.exports = { generateAutoCovers, generateInstagramAvatar, renderCoverFormat };

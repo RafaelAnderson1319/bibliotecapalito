@@ -31,3 +31,9 @@ Pasta das capas (`1080×1440`, `3:4`): `output/tiktok/`
 ## Vídeo 15 — As Últimas 20 Palavras (`capa_tiktok_15_ultimas_20_palavras.png`)
 - **Legenda breve:** O avô passou 10 anos calado com só 20 palavras no peito... e gastou TODAS no aniversário de 18 anos do neto 🥺⏳ Conta aí: a frase dele tem literalmente 20 palavras! 👇
 - **Hashtags:** `#fyp #foryou #viral #animacao #historiaemocionante #avo #emocionante #reflexao #historias #fy #brasil`
+
+---
+
+## Temp. 1 • Ep. 01 — Zeca, o ET na CLT: O Boleto (`capa_tiktok_16_zeca_ep01_boleto.png`)
+- **Legenda breve:** A nave quebrou no Brasil e o ET virou CLT 🛸🛒 Ele jogou o boleto num balde de água achando que era bomba! **VOCÊ ESCOLHE O EP. 02:** comenta **A** (Fita Isolante) ou **B** (Grupo da Família) 👇👽
+- **Hashtags:** `#fyp #foryou #viral #clt #boleto #animacao #humorbrasil #comedia #et #fy #brasil`
