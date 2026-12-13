@@ -196,9 +196,18 @@
     "auto_generate_covers_on_render": true,
     "auto_covers_module": "render/auto_covers.cjs",
     "cover_outputs": {
+      "instagram_reels": { "dir": "output/instagram", "resolution": [1080, 1440], "aspect": "3:4", "pattern": "capa_instagram_<slug>.png" },
       "youtube_shorts": { "dir": "output/youtube", "resolution": [1080, 1920], "aspect": "9:16", "pattern": "capa_youtube_<slug>.png" },
       "tiktok": { "dir": "output/tiktok", "resolution": [1080, 1440], "aspect": "3:4", "pattern": "capa_tiktok_<slug>.png" }
     },
+    "viral_instagram_caption_required": true,
+    "viral_instagram_caption_formula": [
+      "1. Hook line <= 90 chars before '...mais' (curiosity/relatable shock)",
+      "2. Multi-series episode tag (Series Name • EP. XX)",
+      "3. 1-second comment trigger (A/B vote or 1-word debate CTA)",
+      "4. Direct-share trigger ('Manda pra aquele amigo que...') + follow CTA",
+      "5. Ready-to-pin first comment + 8-12 balanced viral hashtags"
+    ],
     "include_short_captions_and_viral_hashtags": true,
     "rules_doc": "PRODUCTION_RULES.md"
   },

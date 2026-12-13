@@ -5,7 +5,7 @@ Biblioteca completa de engenharia reversa frame a frame, roteiros (históricos e
 2. **2D Blocky Vetorial ("Testa Zerada" / `@doutornox`)** (retângulos arredondados, contorno monoline `#2A2633`, painéis/HUD flutuantes, carimbos e legendas coloridas `SUB-BLOCKY`)
 3. **2D Chibi-Redondo ("Olho Azul" / "Nesta Cidade...")** (`charStyle: 'chibi_round'` — cabeça circular larga com orelhas, olhos azuis 4-camadas com brilho duplo, braços tubulares flexíveis, contorno `#2C3144`, DOF + vinheta suave e legendas amarelas `SUB-CHIBI`)
 
-> **Regra Permanente de Produção ([PRODUCTION_RULES.md](PRODUCTION_RULES.md)):** Todo vídeo curto gerado é travado em **até 1 minuto (`<= 59.8s`)** e dispara **automaticamente** [`render/auto_covers.cjs`](render/auto_covers.cjs) ao finalizar o MP4, gerando as thumbnails oficiais de **YouTube Shorts (`1080×1920`, `9:16`)** em `output/youtube/` e **TikTok (`1080×1440`, `3:4`)** em `output/tiktok/`.
+> **Regra Permanente de Produção ([PRODUCTION_RULES.md](PRODUCTION_RULES.md)):** Todo vídeo curto gerado é travado em **até 1 minuto (`<= 59.8s`)**, dispara **automaticamente** [`render/auto_covers.cjs`](render/auto_covers.cjs) ao finalizar o MP4 (gerando capas oficiais para **Instagram Reels `3:4`**, **TikTok `3:4`** e **YouTube Shorts `9:16`**) e inclui **obrigatoriamente uma legenda viral otimizada para o algoritmo do Instagram Reels** (gancho antes do *"mais..."*, gatilho de comentários, gatilho de compartilhamento no Direct, comentário fixado e hashtags estratégicas).
 
 ---
 
