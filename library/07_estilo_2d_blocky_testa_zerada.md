@@ -89,3 +89,10 @@
   - Sala de assembleia verde-claro com bandeirinhas coloridas
   - Cobertura ao pôr do sol roxo/laranja com janela quadriculada, poltrona vermelha e porta-retrato dourado (`2019`).
 - **Partículas & Micro-Efeitos:** Estrelinhas de 4 pontas (`✦`) cintilando, corações flutuando, confete em queda, bolhas de reclamação subindo da cabeça, gotas d'água no guarda-chuva, fumaça de poeira ao limpar a placa e chuva de moedas douradas no encerramento.
+
+---
+
+## Regra Permanente de Duracao Maxima (<= 55s)
+- Duracao obrigatoria de todas as historias: maximo 55.0 segundos (alvo 46s-54s, 110-125 palavras).
+- Trava automatica no pipeline valida totalSec <= 55.0 antes da renderizacao.
+

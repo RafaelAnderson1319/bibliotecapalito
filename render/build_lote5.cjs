@@ -307,6 +307,9 @@ function startStaticServer() {
       }
 
       const totalSec = cursor;
+      if (totalSec > 55.0) {
+        throw new Error(`DURATION LIMIT EXCEEDED for ${proj.id}: ${totalSec.toFixed(2)}s > 55.00s! Trim script before rendering.`);
+      }
       const totalSamples = Math.round(totalSec * SAMPLE_RATE);
       const left = new Float32Array(totalSamples);
       const right = new Float32Array(totalSamples);
