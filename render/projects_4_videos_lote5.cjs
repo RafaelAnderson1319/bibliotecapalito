@@ -13,10 +13,10 @@ const DIEGO    = { skin: '#E5B289', outfit: 'bruno', hair: 'slick' };
 const CAMILA   = { skin: '#D99E72', outfit: 'waitress', hair: 'bun' };
 const DIRETOR  = { skin: '#E2AC82', outfit: 'investor', hair: 'slick', glasses: true };
 
-// Vídeo 13 — Os 3 Metros de Muro (Ribeirão Preto, 2026)
-const HELENA   = { skin: '#E8B894', outfit: 'helena', hair: 'bun', glasses: true };
-const RENAN    = { skin: '#D4986A', outfit: 'suit', hair: 'slick' };
-const PATRICIA = { skin: '#E5B289', outfit: 'clara_exec', hair: 'bun', glasses: true };
+// Vídeo 13 — A Tela Falsa de R$ 2.000 (Manaus, 2026)
+const BIA      = { skin: '#E5B289', outfit: 'bia', hair: 'bun', glasses: true };
+const THIAGO   = { skin: '#D4986A', outfit: 'claudio', hair: 'slick' };
+const PROCON   = { skin: '#C98A63', outfit: 'inspector', hair: 'cap' };
 
 // Vídeo 14 — O Assento 1A (Brasília, 2026)
 const VITOR      = { skin: '#E2AC82', outfit: 'hoodie', hair: 'bangs' };
@@ -170,72 +170,72 @@ module.exports = [
   },
 
   // ==========================================================================
-  // VÍDEO 13 — OS 3 METROS DE MURO (RIBEIRÃO PRETO, 2026) — ~49s
+  // VÍDEO 13 — A TELA FALSA DE R$ 2.000 (MANAUS, 2026) — ~49s
   // ==========================================================================
   {
-    id: 'video_13_tres_metros_muro',
-    title: 'Os 3 Metros de Muro (Ribeirão Preto, 2026)',
+    id: 'video_13_celular_tela_falsa',
+    title: 'A Tela Falsa de R$ 2.000 (Manaus, 2026)',
     pianoStartBlock: 4,
     segments: [
       {
         block: 1, speaker: 'narrator', rate: 1.18, padAfter: 0.08,
-        text: 'Um empresário invadiu três metros do quintal da vizinha pra fazer uma piscina. Seis meses depois, uma retroescavadeira quebrou tudo em vinte minutos.',
+        text: 'Um técnico trocou a tela original por uma falsa e cobrou dois mil. No dia seguinte, a loja dele amanheceu lacrada.',
         subs: [
-          { share: 0.54, text: 'Invadiu 3m pra fazer piscina!', sfx: 'whoosh', visual: { bg: 'backyard', bgOpts: { pool: true }, heroTitle: ['INVADIU', '3 METROS', 'PISCINA'], chars: [{ ...RENAN, x: 370, y: 1440, expr: 'smug' }, { ...HELENA, x: 720, y: 1440, expr: 'shock' }] } },
-          { share: 0.46, text: 'Quebrou tudo em 20 minutos!', sfx: 'slam', visual: { bg: 'backyard', bgOpts: { demolished: true }, cam: 'shake', stamp: { text: 'DEMOLIDA', y: 690 } } }
+          { share: 0.54, text: 'Trocou tela original por falsa!', sfx: 'whoosh', visual: { bg: 'tech_shop', heroTitle: ['TELA FALSA', 'R$ 2.000', 'GOLPE'], chars: [{ ...THIAGO, x: 370, y: 1430, expr: 'smug' }, { ...BIA, x: 720, y: 1430, expr: 'shock' }] } },
+          { share: 0.46, text: 'Loja lacrada no dia seguinte!', sfx: 'stamp', visual: { bg: 'tech_shop', bgOpts: { sealed: true }, cam: 'shake', chars: [{ ...THIAGO, x: 540, y: 1440, scale: 1.25, expr: 'sweat', pose: 'hands_up' }], stamp: { text: 'LOJA LACRADA', y: 710 } } }
         ]
       },
       {
         block: 2, speaker: 'narrator', rate: 1.18, padAfter: 0.08,
-        text: 'Dois mil e vinte e seis. Ribeirão Preto. Sete da manhã.',
+        text: 'Dois mil e vinte e seis. Manaus. Duas e meia da tarde.',
         subs: [
-          { share: 0.58, text: '2026. Ribeirão Preto, SP.', sfx: 'pop', visual: { bg: 'street', streetSign: ['RIBEIRÃO PRETO', 'SÃO PAULO • 2026', '#16A34A', '#FFFFFF', 640] } },
-          { share: 0.42, text: '07 horas da manhã.', sfx: 'ding', visual: { bg: 'backyard', bgOpts: { pool: true }, clock: '07:00' } }
+          { share: 0.58, text: '2026. Manaus, Amazonas.', sfx: 'pop', visual: { bg: 'street', streetSign: ['MANAUS', 'AMAZONAS • 2026', '#16A34A', '#FFFFFF', 640] } },
+          { share: 0.42, text: '14h30 da tarde.', sfx: 'ding', visual: { bg: 'tech_shop', clock: '14:30' } }
         ]
       },
       {
         block: 3, speaker: 'narrator', rate: 1.18, padAfter: 0.06,
-        text: 'Quando Dona Helena viajou por uma semana, o vizinho rico, Renan, derrubou o muro dela e avançou três metros pra caber a piscina. Quando ela mostrou a escritura, ele riu.',
+        text: 'Thiago cobrou dois mil jurando que a tela da Bia era original. Quando a câmera borrou, ele riu no balcão.',
         subs: [
-          { share: 0.50, text: 'Derrubou o muro enquanto viajou!', sfx: 'slam', visual: { bg: 'backyard', bgOpts: { pool: true }, roleTag: 'EMPRESÁRIO', chars: [{ ...RENAN, x: 540, y: 1440, scale: 1.24, expr: 'smug', badge: 'MANSÃO R$ 5M' }] } },
-          { share: 0.50, text: 'Riu da escritura dela!', sfx: 'whoosh', visual: { bg: 'backyard', bgOpts: { pool: true }, chars: [{ ...RENAN, x: 370, y: 1440, expr: 'smug' }, { ...HELENA, x: 720, y: 1440, expr: 'shock' }] } }
+          { share: 0.48, text: 'Cobrou R$ 2.000 por tela “original”.', sfx: 'pop', visual: { bg: 'tech_shop', roleTag: 'TÉCNICO', chars: [{ ...THIAGO, x: 540, y: 1430, scale: 1.24, expr: 'smug', badge: 'R$ 2.000' }] } },
+          { share: 0.52, text: 'Riu na cara dela no balcão!', sfx: 'slam', visual: { bg: 'tech_shop', chars: [{ ...THIAGO, x: 360, y: 1430, expr: 'smug', pose: 'point' }, { ...BIA, x: 720, y: 1430, expr: 'shock' }] } }
         ]
       },
       {
-        block: 3, speaker: 'boss', rate: 1.12, padAfter: 0.08,
-        text: 'Vai brigar contra os meus advogados? Aceita dez mil reais e fica quieta, porque a piscina já tá pronta.',
+        block: 3, speaker: 'boss', rate: 1.14, padAfter: 0.08,
+        text: 'Celular velho dá defeito mesmo, moça. Sem garantia. Aceita ou cai fora.',
         subs: [
-          { share: 1.0, text: '“Aceita R$ 10 mil e fica quieta!”', sfx: 'slam', visual: { bg: 'sunburst:red', cam: 'shake', roleTag: 'VIZINHO', chars: [{ ...RENAN, x: 540, y: 1440, scale: 1.35, expr: 'angry', pose: 'point', talking: true }] } }
+          { share: 1.0, text: '“Sem garantia! Aceita ou sai!”', sfx: 'slam', visual: { bg: 'sunburst:red', cam: 'shake', roleTag: 'DONO DA LOJA', chars: [{ ...THIAGO, x: 540, y: 1440, scale: 1.35, expr: 'angry', pose: 'point', talking: true }] } }
         ]
       },
       {
-        block: 3, speaker: 'narrator', rate: 1.12, padAfter: 0.65,
-        text: 'Helena guardou a escritura. E ligou pra própria filha.',
+        block: 3, speaker: 'narrator', rate: 1.14, padAfter: 0.65,
+        text: 'Bia guardou a nota e saiu sorrindo.',
         subs: [
-          { share: 1.0, text: 'Ligou pra própria filha...', sfx: 'ding', visual: { bg: 'backyard', bgOpts: { pool: true }, cam: 'zoomIn', chars: [{ ...HELENA, x: 540, y: 1440, scale: 1.22, expr: 'neutral' }] } }
+          { share: 1.0, text: 'Guardou a nota... e sorriu.', sfx: 'chime', visual: { bg: 'tech_shop', cam: 'zoomIn', chars: [{ ...BIA, x: 540, y: 1430, scale: 1.22, expr: 'happy' }] } }
         ]
       },
       {
-        block: 4, speaker: 'narrator', rate: 1.14, padAfter: 0.08,
-        text: 'Doutora Patrícia era perita judicial do tribunal. Em quarenta e oito horas, o drone provou invasão de três metros e vinte e corte ilegal de árvore. A liminar veio pesada: multa de cinco mil por dia, demolição imediata e duzentos e oitenta mil de indenização.',
+        block: 4, speaker: 'narrator', rate: 1.16, padAfter: 0.08,
+        text: 'Bia era perita eletrônica e tinha marcado a peça original com tinta ultravioleta. Voltou com o Procon e ligou a lanterna roxa na vitrine. A tela dela brilhou à venda por três mil e quinhentos.',
         subs: [
-          { share: 0.34, text: 'Filha era perita judicial!', sfx: 'chime', visual: { bg: 'backyard', bgOpts: { pool: true, drone: true }, chars: [{ ...PATRICIA, x: 370, y: 1440, expr: 'smug', badge: 'TRIBUNAL' }, { ...HELENA, x: 710, y: 1440, expr: 'happy' }] } },
-          { share: 0.33, text: 'Drone cravou 3,20m + multa!', sfx: 'slam', visual: { bg: 'flashback', droneProp: true } },
-          { share: 0.33, text: 'Demolição + R$ 280 mil!', sfx: 'stamp', visual: { bg: 'backyard', bgOpts: { demolished: true }, chars: [{ ...RENAN, x: 540, y: 1450, scale: 1.24, expr: 'sweat', pose: 'hands_up' }], stamp: { text: 'DEMOLIÇÃO IMEDIATA', y: 740 } } }
+          { share: 0.34, text: 'Bia era perita eletrônica!', sfx: 'chime', visual: { bg: 'sunburst:blue:stars', roleTag: 'PERITA', chars: [{ ...BIA, x: 540, y: 1440, scale: 1.26, expr: 'smug', pose: 'wave', badge: 'TINTA UV' }] } },
+          { share: 0.33, text: 'Luz UV revelou a tela roubada!', sfx: 'ding', visual: { bg: 'flashback', uvPhoneProp: true } },
+          { share: 0.33, text: 'À venda na vitrine por R$ 3.500!', sfx: 'slam', visual: { bg: 'tech_shop', bgOpts: { uv: true }, chars: [{ ...BIA, x: 370, y: 1430, expr: 'happy' }, { ...THIAGO, x: 720, y: 1430, expr: 'sweat', pose: 'hands_up' }] } }
         ]
       },
       {
-        block: 4, speaker: 'female', rate: 1.08, padAfter: 0.06,
-        text: 'O muro era pequeno, seu Renan. Mas a lei é maior que a sua piscina.',
+        block: 4, speaker: 'elder', rate: 1.10, padAfter: 0.08,
+        text: 'Fraude comprovada. Loja lacrada e multa de noventa mil.',
         subs: [
-          { share: 1.0, text: '“A lei é maior que a piscina!”', sfx: 'ding', visual: { bg: 'backyard', bgOpts: { demolished: true }, chars: [{ ...HELENA, x: 370, y: 1440, expr: 'happy', talking: true }, { ...RENAN, x: 720, y: 1440, expr: 'sad', pose: 'sad_slump' }] } }
+          { share: 1.0, text: '“Loja lacrada + R$ 90 mil!”', sfx: 'stamp', visual: { bg: 'tech_shop', bgOpts: { sealed: true }, cam: 'shake', roleTag: 'PROCON', chars: [{ ...PROCON, x: 370, y: 1430, expr: 'angry', pose: 'point', talking: true, badge: 'PROCON' }, { ...THIAGO, x: 720, y: 1430, expr: 'sweat', pose: 'hands_up' }], stamp: { text: 'MULTA R$ 90 MIL', y: 710 } } }
         ]
       },
       {
-        block: 4, speaker: 'narrator', rate: 1.14, padAfter: 0.30,
-        text: 'Helena reformou a casa inteira com o dinheiro do vizinho.',
+        block: 4, speaker: 'narrator', rate: 1.16, padAfter: 0.30,
+        text: 'Thiago perdeu a loja. E a fabricante deu um celular novo pra Bia.',
         subs: [
-          { share: 1.0, text: 'Reformou tudo com R$ 280 mil!', sfx: 'tada', visual: { bg: 'sunburst:green:money', chars: [{ ...HELENA, x: 370, y: 1440, scale: 1.18, expr: 'happy', pose: 'wave', badge: 'R$ 280 MIL ✓' }, { ...PATRICIA, x: 710, y: 1440, scale: 1.18, expr: 'happy' }], confetti: true } }
+          { share: 1.0, text: 'Ganhou celular novo lacrado!', sfx: 'tada', visual: { bg: 'sunburst:green:stars', chars: [{ ...BIA, x: 540, y: 1440, scale: 1.26, expr: 'happy', pose: 'wave', badge: 'CELULAR NOVO ✓' }], confetti: true } }
         ]
       }
     ]

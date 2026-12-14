@@ -68,18 +68,18 @@ const COVERS = [
     ]
   },
   {
-    slug: '13_tres_metros_muro',
+    slug: '13_celular_tela_falsa',
     bgTheme: 'blue',
-    floatType: 'money',
-    topBadge: { text: 'INVADIU O QUINTAL DA PROFESSORA', bg: '#FACC15', fg: '#18181F' },
-    line1: 'ROUBOU 3 METROS',
-    line2: 'PRA FAZER PISCINA',
+    floatType: 'stars',
+    topBadge: { text: 'GOLPE NA ASSISTÊNCIA DO SHOPPING', bg: '#FACC15', fg: '#18181F' },
+    line1: 'TROCOU A TELA POR FALSA',
+    line2: 'E COBROU R$ 2.000',
     line2Color: '#4ADE80',
-    bottomPill: { text: 'DEMOLIDA + R$ 280 MIL DE MULTA', bg: '#DC2626', fg: '#FFFFFF' },
-    prop: 'drone',
+    bottomPill: { text: 'LUZ UV DESMASCAROU • MULTA R$ 90K', bg: '#DC2626', fg: '#FFFFFF' },
+    prop: 'uv_phone',
     chars: [
-      { skin: '#E8B894', outfit: 'helena', hair: 'bun', glasses: true, expr: 'happy', pose: 'wave', badge: 'R$ 280 MIL', badgeColor: '#4ADE80' },
-      { skin: '#D4986A', outfit: 'suit', hair: 'slick', expr: 'sweat', pose: 'hands_up', badge: 'DEMOLIDA!', badgeColor: '#EF4444' }
+      { skin: '#E5B289', outfit: 'bia', hair: 'bun', glasses: true, expr: 'smug', pose: 'wave', badge: 'PERITA UV', badgeColor: '#4ADE80' },
+      { skin: '#D4986A', outfit: 'claudio', hair: 'slick', expr: 'sweat', pose: 'hands_up', badge: 'LOJA LACRADA!', badgeColor: '#EF4444' }
     ]
   },
   {
@@ -169,6 +169,9 @@ async function renderFormat(page, cfg, mode) {
     } else if (spec.prop === 'drone') {
       c.save(); c.translate(W / 2, propY); c.scale(isTT ? 0.72 : 0.86, isTT ? 0.72 : 0.86);
       c.translate(-W / 2, -745); drawDroneProp(c, 1.0, 0.5); c.restore();
+    } else if (spec.prop === 'uv_phone') {
+      c.save(); c.translate(W / 2, propY); c.scale(isTT ? 0.66 : 0.82, isTT ? 0.66 : 0.82);
+      c.translate(-W / 2, -745); drawUVPhoneProp(c, 1.0, 0.5); c.restore();
     } else if (spec.prop === 'ticket') {
       c.save(); c.translate(W / 2, propY); c.scale(isTT ? 0.74 : 0.88, isTT ? 0.74 : 0.88);
       c.translate(-W / 2, -745); drawTicketProp(c, 1.0, 0.5); c.restore();

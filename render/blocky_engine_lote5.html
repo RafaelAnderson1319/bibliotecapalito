@@ -955,6 +955,61 @@ function drawTicketProp(c, u, t) {
   c.restore();
 }
 
+function drawTechShop(c, t, opts = {}, hideSign = false) {
+  const { sealed = false, uv = false } = opts;
+  c.fillStyle = uv ? '#1E1B4B' : '#E2E8F0';
+  c.fillRect(0, 0, W, 1250);
+  if (!hideSign) {
+    c.fillStyle = sealed ? '#7F1D1D' : '#0F172A';
+    c.strokeStyle = sealed ? '#EF4444' : '#38BDF8'; c.lineWidth = 10;
+    c.beginPath(); c.roundRect(175, 195, 730, 118, 22); c.fill(); c.stroke();
+    c.fillStyle = '#FFFFFF'; c.font = '900 46px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText(sealed ? 'INTERDITADA • PROCON' : 'TECH VIP • ASSISTÊNCIA', W / 2, 255, 670);
+  }
+  // Glass Display Case in background
+  c.fillStyle = uv ? '#312E81' : '#BAE6FD'; c.strokeStyle = INK; c.lineWidth = 8;
+  c.beginPath(); c.roundRect(140, 420, 800, 420, 22); c.fill(); c.stroke();
+  // Showcase phone screen on shelf
+  c.fillStyle = '#0F172A'; c.beginPath(); c.roundRect(430, 490, 220, 280, 22); c.fill(); c.stroke();
+  c.fillStyle = uv ? '#A855F7' : '#38BDF8'; c.fillRect(450, 515, 180, 225);
+  if (uv) {
+    // Glowing neon UV mark!
+    c.fillStyle = '#4ADE80'; c.font = '900 32px monospace'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('UV: BIA', 540, 610);
+    c.fillStyle = '#FDE047'; c.font = '900 28px Arial'; c.fillText('ORIGINAL!', 540, 665);
+  } else {
+    c.fillStyle = '#FFFFFF'; c.font = '900 30px Arial'; c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.fillText('R$ 3.500', 540, 628);
+  }
+  // Repair Counter
+  c.fillStyle = '#475569'; c.fillRect(0, 1240, W, 680);
+  c.strokeStyle = INK; c.lineWidth = 7;
+  c.beginPath(); c.moveTo(0, 1240); c.lineTo(W, 1240); c.stroke();
+}
+
+function drawUVPhoneProp(c, u, t) {
+  const sc = crvOvershoot(clamp(u * 2.5));
+  c.save(); c.translate(W / 2, 745); c.scale(sc, sc);
+  // Purple UV glow aura
+  const g = c.createRadialGradient(0, 0, 30, 0, 0, 290);
+  g.addColorStop(0, 'rgba(168,85,247,0.85)'); g.addColorStop(1, 'rgba(168,85,247,0)');
+  c.fillStyle = g; c.beginPath(); c.arc(0, 0, 290, 0, Math.PI * 2); c.fill();
+  // Phone screen under UV light
+  c.fillStyle = '#0F172A'; c.strokeStyle = '#C084FC'; c.lineWidth = 10;
+  c.beginPath(); c.roundRect(-195, -210, 390, 420, 34); c.fill(); c.stroke();
+  c.fillStyle = '#2E1065'; c.beginPath(); c.roundRect(-168, -175, 336, 350, 22); c.fill();
+  c.fillStyle = '#C084FC'; c.font = '900 32px monospace'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText('LUZ ULTRAVIOLETA', 0, -115, 310);
+  c.fillStyle = '#4ADE80'; c.font = '900 54px monospace';
+  c.fillText('#BIA-01', 0, -15, 310);
+  c.fillStyle = '#DC2626'; c.beginPath(); c.roundRect(-150, 62, 300, 74, 16); c.fill(); c.stroke();
+  c.fillStyle = '#FFFFFF'; c.font = '900 32px Arial';
+  c.fillText('TELA ROUBADA!', 0, 100, 280);
+  drawSparkle(c, -215, -170, 26, t, '#C084FC');
+  drawSparkle(c, 215, 155, 24, t + 1, '#4ADE80');
+  c.restore();
+}
+
 function drawFlashbackBg(c, t) {
   const g = c.createLinearGradient(0, 0, 0, H);
   g.addColorStop(0, '#1E1B3A');
@@ -1035,7 +1090,8 @@ function drawBlockyChar(c, opts) {
     pilot:          { top: '#F8FAFC', pants: '#0F172A', tie: '#1E3A8A', sleeve: '#F8FAFC', collar: true, badge: true },
     hoodie:         { top: '#94A3B8', pants: '#334155', sleeve: '#94A3B8', backpack: true },
     vanessa:        { top: '#881337', pants: '#1E1B24', sleeve: '#881337', pearls: true },
-    helena:         { top: '#9333EA', pants: '#334155', sleeve: '#9333EA', pearls: true }
+    helena:         { top: '#9333EA', pants: '#334155', sleeve: '#9333EA', pearls: true },
+    bia:            { top: '#0D9488', pants: '#1E293B', sleeve: '#0D9488' }
   };
   const o = outfits[outfit] || outfits.worker;
 
@@ -1577,9 +1633,9 @@ function drawGoldPlaque(c, title, line1, line2, u, t) {
 
 // --- EXACT MILLISECOND WORD-BOUNDARY KARAOKE CAPTIONS (SUB-BLOCKY) ---
 function pickWordHighlightColor(word, isQuote) {
-  if (/R\$|Pix|milh|mil|reais|centavo|gorjeta|leilão|escritura|280|250|80|50|500|42|20|18|15|12|35|400|9\.000|6\.000|4\.800|2\.400|2\.500|6,5|3,20|40|4|2|0/i.test(word)) return '#4ADE80'; // Money green
-  if (/Bento|Marcos|Lúcia|Bruno|Gabriel|Ricardo|Lucas|Fábio|Osvaldo|Tiago|Clara|Cláudio|Pedro|Henrique|Marta|Neuza|Sérgio|Kauan|Antônio|Matheus|Rafael|Eduardo|Raimundo|Marcelo|Diego|Jorge|Camila|Helena|Renan|Patrícia|Vitor|Vanessa|Paulista|Recife|Goiânia|Salvador|Paralela|Marista|Fortaleza|Meireles|Vitória|Ribeirão|Preto|Brasília|Lisboa|Faria|Lima|Curitiba|Belo|Horizonte|Campinas|Florianópolis|Porto|Alegre|Bistrô|Ouro|Private|Prime/i.test(word)) return '#FBBF24'; // Names/places gold
-  if (/expuls|demit|demissão|proibid|interdit|guinch|barata|rasg|estrela|bloque|2012|fiado|congel|branco|atrasad|golpe|fundid|cancel|encerr|chinelo|fusível|marmita|roub|aluguel|aluga|poeira|bota|suja|retrovisor|fita|algemad|preso|extorsão|catraca|tênis|stories|live|patrocínio|polícia|muro|piscina|drone|demolição|retroescavadeira|assento|escândalo|comandante|desembarc/i.test(word)) return '#F472B6'; // Dramatic pink
+  if (/R\$|Pix|milh|mil|reais|centavo|gorjeta|leilão|escritura|280|250|90|80|50|500|42|20|18|15|12|35|400|9\.000|6\.000|4\.800|3\.500|2\.400|2\.500|2\.000|6,5|3,20|40|4|2|0/i.test(word)) return '#4ADE80'; // Money green
+  if (/Bento|Marcos|Lúcia|Bruno|Gabriel|Ricardo|Lucas|Fábio|Osvaldo|Tiago|Clara|Cláudio|Pedro|Henrique|Marta|Neuza|Sérgio|Kauan|Antônio|Matheus|Rafael|Eduardo|Raimundo|Marcelo|Diego|Jorge|Camila|Helena|Renan|Patrícia|Vitor|Vanessa|Bia|Thiago|Procon|Manaus|Amazonas|Paulista|Recife|Goiânia|Salvador|Paralela|Marista|Fortaleza|Meireles|Vitória|Ribeirão|Preto|Brasília|Lisboa|Faria|Lima|Curitiba|Belo|Horizonte|Campinas|Florianópolis|Porto|Alegre|Bistrô|Ouro|Private|Prime/i.test(word)) return '#FBBF24'; // Names/places gold
+  if (/expuls|demit|demissão|proibid|interdit|guinch|barata|rasg|estrela|bloque|2012|fiado|congel|branco|atrasad|golpe|fundid|cancel|encerr|chinelo|fusível|marmita|roub|aluguel|aluga|poeira|bota|suja|retrovisor|fita|algemad|preso|extorsão|catraca|tênis|stories|live|patrocínio|polícia|muro|piscina|drone|demolição|retroescavadeira|assento|escândalo|comandante|desembarc|falsa|lacrada|fraude|ultravioleta|garantia|borrada/i.test(word)) return '#F472B6'; // Dramatic pink
   if (isQuote) return '#FDE047';
   return '#4ADE80'; // Default @doutornox active-word mint highlight!
 }
@@ -1669,6 +1725,7 @@ function renderSceneSpec(c, spec, u, t) {
   else if (bg === 'steakhouse') drawSteakhouse(c, t, !!spec.heroTitle);
   else if (bg === 'backyard') drawBackyard(c, t, spec.bgOpts || {});
   else if (bg === 'airplane') drawAirplane(c, t, !!spec.heroTitle);
+  else if (bg === 'tech_shop') drawTechShop(c, t, spec.bgOpts || {}, !!spec.heroTitle);
   else if (bg === 'flashback') drawFlashbackBg(c, t);
   else if (bg.startsWith('sunburst:')) {
     const [, theme, flt] = bg.split(':');
@@ -1709,6 +1766,7 @@ function renderSceneSpec(c, spec, u, t) {
   if (spec.billProp) drawBillProp(c, u, t, spec.billProp.amount || 'R$ 4.800', spec.billProp.sub || 'PAGO COM 2 STORIES?!');
   if (spec.droneProp) drawDroneProp(c, u, t);
   if (spec.ticketProp) drawTicketProp(c, u, t);
+  if (spec.uvPhoneProp) drawUVPhoneProp(c, u, t);
   if (spec.stamp) drawStamp(c, spec.stamp.text, u, spec.stamp.color || '#DC2626', spec.stamp.y || 760);
   if (spec.bubble) drawSpeechBubble(c, spec.bubble.x, spec.bubble.y, spec.bubble.text);
   if (spec.hearts) {
